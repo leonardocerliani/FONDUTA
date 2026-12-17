@@ -1,0 +1,23 @@
+{
+  "attr": {
+    "Field": "Vascular",
+    "VoxelSize": [
+      50.0,
+      50.0,
+      50.0
+    ],
+    "Direction": "DV.AP.LR",
+    "Data_shape": [
+      160,
+      264,
+      228
+    ],
+    "dtype": "float32",
+    "origin": "No origin information in the mat file. By default the volume centre, voxel index (shape-1)/2 (0-based), is placed at world (0, 0, 0) mm. Arbitrary local frame (sform/qform code 1).",
+    "origin_vox_at_world_zero": [
+      79.5,
+      131.5,
+      113.5
+    ]
+  }
+}

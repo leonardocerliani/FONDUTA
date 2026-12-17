@@ -1,0 +1,68 @@
+---
+title: "Migration from .mat volumes to nii.gz"
+format:
+  html:
+    theme: cerulean
+    toc: true
+    code-fold: show
+    embed-resources: true
+jupyter: python3
+---
+
+```{python}
+import os
+import sys
+
+from pathlib import Path
+import numpy as np
+import nibabel as nib
+
+# add the fonduta/src dir
+from pathlib import Path
+
+root_dir = Path("/data00/leonardo/github/FONDUTA")
+src_dir = root_dir / "src"
+sys.path.insert(0, str(src_dir))
+
+# for reading .mat files
+import matio
+
+# # import fonduta 
+# from atlas.load_atlas import load_atlas
+# from fonduta_io.mat_stuff import matio_to_dict, matio_show_dict
+from pqnii import pqnii
+
+```
+
+# anatomic to nii.gz
+```{python}
+
+anatomic_path = root_dir / "sample_data" / "Data_analysis/run-113409"
+
+anatomic_mat = matio.load_from_mat(anatomic_path / "anatomic.mat")["anatomic"]
+
+
+from anatomic_2_nifti import anatomic_2_nifti
+
+anatomic_img = anatomic_2_nifti(anatomic_path / "anatomic.mat")   # saves anatomic/anatomic.nii.gz
+
+# pqnii(anatomic_path / "anatomic.nii.gz")
+```
+
+# atlas to nii.gz 
+```{python}
+
+atlas_data_path = src_dir / "atlas_data"
+
+atlas_mat = matio.load_from_mat(atlas_data_path / "allen_brain_atlas.mat")["atlas"]
+
+atlas_mat["Histology"][0,0].shape
+
+from atlas_mat_2_nifti import atlas_mat_2_nifti
+
+atlas_imgs = atlas_mat_2_nifti(atlas_data_path / "allen_brain_atlas.mat")
+
+pqnii(atlas_data_path / "allen_brain_atlas_regions.nii.gz")
+
+```
+

@@ -1,0 +1,57 @@
+---
+title: "Registration"
+format:
+  html:
+    theme: cerulean
+    toc: true
+    code-fold: show
+    embed-resources: true
+jupyter: python3
+---
+
+
+```{python}
+import confusius as cf
+from pathlib import Path
+import os
+
+# add the fonduta/src dir
+import sys
+from pathlib import Path
+src_dir = Path("/data00/leonardo/github/FONDUTA/src")
+sys.path.insert(0, str(src_dir))
+
+```
+
+
+```{python}
+atlas = cf.datasets.fetch_brainglobe_atlas("allen_mouse_100um", check_latest=False)
+
+CONFUSIUS_DATA_DIR = Path("/data00/leonardo/github/FONDUTA/src") / "confusius_data_dir"
+store_path = f"{CONFUSIUS_DATA_DIR}/resampled_allen_mouse_100um.zarr"
+
+cf.io.save_atlas(atlas, store_path, mode="w")
+
+
+print(list(atlas.data_vars))
+
+for var_name in atlas.data_vars:
+    cf.save(atlas[var_name], CONFUSIUS_DATA_DIR / f"allen_mouse_100um_{var_name}.nii.gz")
+```
+
+
+```{python}
+from pqnii import pqnii
+
+# pqnii(
+#     image_path=atlas["histology_path"],
+#     overlay_path=atlas["vasculature_path"],
+#     atlas_path=atlas["structures_path"],
+# )
+
+pqnii(
+    image_path = Path(CONFUSIUS_DATA_DIR) / "allen_mouse_100um_template.nii.gz",
+    overlay_path = Path(CONFUSIUS_DATA_DIR) / "allen_mouse_100um_annotation.nii.gz"
+)
+
+```

@@ -1,0 +1,133 @@
+---
+title: "Transformations to and from atlas"
+format:
+  html:
+    theme: cerulean
+    toc: true
+    code-fold: show
+    embed-resources: true
+jupyter: python3
+---
+
+```{python}
+import os
+import sys
+import json
+
+from pathlib import Path
+import numpy as np
+import nibabel as nib
+
+# add the fonduta/src dir
+from pathlib import Path
+
+# Add fonduta
+root_dir = Path("/data00/leonardo/github/FONDUTA")
+src_dir = root_dir / "src"
+sys.path.append("/data00/leonardo/github/FONDUTA/src")
+from setup_path import add_src_to_path
+add_src_to_path()
+
+
+# for reading .mat files
+import matio
+
+# # import fonduta 
+# from atlas.load_atlas import load_atlas
+# from fonduta_io.mat_stuff import matio_to_dict, matio_show_dict
+from pqnii import pqnii
+
+```
+
+
+## individual -> atlas
+
+```{python}
+from individual2atlas import individual2atlas
+
+anatomic_path = root_dir / "sample_data" / "Data_analysis/run-113409"
+atlas_data_path = src_dir/"atlas_data"
+
+res = individual2atlas(anatomic_path / "anatomic.nii.gz",
+                       src_dir / "atlas_data" / "allen_brain_atlas_histology.nii.gz",
+                       anatomic_path / "Transformation.mat", 
+                       mode="slice")
+
+
+res["image"].shape, res["mask"].shape   # both (160, 264, 228)
+
+
+pqnii(
+  image_path = anatomic_path / "slice_anatomic_2_atlas.nii.gz",
+  overlay_path = atlas_data_path / "allen_brain_atlas_regions.nii.gz"
+)
+
+```
+
+
+
+## atlas -> slice
+
+```{python}
+from atlas2individual import atlas2individual
+
+atlas_data_path = src_dir/"atlas_data"
+
+
+# extract the functional slice - from the json sidecar - so that we can overlay it and check the result
+
+def extract_func_slice(anatomic_path, out_path=None, slice_index=None):
+    """Extract the functional slice from `anatomic.nii.gz` as a one-plane volume.
+
+    The plane is `funcSlice(3)` (1-based) from the JSON sidecar, unless
+    `slice_index` (1-based) is given. The output has shape `(158, 90, 1)`.
+    Its affine is the anatomic affine with the origin shifted along the
+    third axis by `(plane - 1)` voxels, so it overlays the anatomic directly.
+    If `out_path` is None, nothing is saved.
+    """
+    anatomic_path = Path(anatomic_path)
+    img = nib.load(str(anatomic_path))
+
+    if slice_index is None:
+        sidecar = anatomic_path.with_name(anatomic_path.name.replace(".nii.gz", ".json"))
+        with open(sidecar) as f:
+            func_slice = np.asarray(json.load(f)["attr"]["funcSlice"]).ravel()
+        slice_index = int(round(func_slice[2]))
+
+    n_planes = img.shape[2]
+    assert 1 <= slice_index <= n_planes, f"plane {slice_index} not in 1..{n_planes}"
+
+    data = np.asarray(img.dataobj)[:, :, slice_index - 1:slice_index]
+
+    affine = img.affine.copy()
+    affine[:3, 3] += (slice_index - 1) * affine[:3, 2]   # shift origin along axis 3
+
+    out = nib.Nifti1Image(data, affine)
+    out.set_sform(affine, code=1)
+    out.set_qform(affine, code=1)
+    out.header.set_xyzt_units("mm")
+
+    print(f"plane {slice_index} of {n_planes} (1-based), output shape {data.shape}")
+    print("axis codes:", nib.aff2axcodes(out.affine))
+    if out_path is not None:
+        nib.save(out, str(out_path))
+        print("saved:", out_path)
+    return out
+
+func_slice = extract_func_slice(anatomic_path / "anatomic.nii.gz",
+                                out_path = anatomic_path / "anatomic_func_slice.nii.gz")
+
+              
+imgs = atlas2individual(atlas = atlas_data_path / "allen_brain_atlas_regions.nii.gz", 
+                        anatomic = anatomic_path / "anatomic.nii.gz",
+                        transf = anatomic_path / "Transformation.mat", 
+                        mode="slice")
+
+pqnii(
+  image_path = anatomic_path / "anatomic_func_slice.nii.gz",
+  overlay_path = anatomic_path / "slice_atlas_2_anatomic_Regions.nii.gz"
+)
+
+```
+
+
