@@ -86,8 +86,8 @@ def pqnii(
         **Example**
 
         ```python
-        from atlas.load_atlas import load_atlas
-        from pqnii import pqnii
+        from fonduta.transformations import load_atlas
+        from fonduta.pqnii import pqnii
 
         atlas = load_atlas()
         pqnii(

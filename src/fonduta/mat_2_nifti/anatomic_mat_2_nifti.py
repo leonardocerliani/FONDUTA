@@ -2,18 +2,16 @@
 Convert a fUSI `anatomic.mat` file (MATLAB struct `anatomic`) to a nii.gz with
 sform and qform set, plus a json sidecar.
 
-The affine and origin logic lives in `nifti_geometry` (shared with
-`atlas_mat_2_nifti`).
+The affine and origin logic lives in `fonduta.shared.nifti_geometry` (shared
+with `atlas_mat_2_nifti`).
 """
-import sys
 from pathlib import Path
 
 import matio
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from nifti_geometry import (  # noqa: E402
-    ORIGIN_NOTE, _field, _json_safe, _parse_direction,  # noqa: F401 (re-exported)
+from ..shared.nifti_geometry import (
+    ORIGIN_NOTE, _field, _json_safe,
     build_affine, print_check, save_nifti, write_sidecar,
 )
 
@@ -58,8 +56,8 @@ def _build_sidecar(anatomic, origin_vox):
     return {"attr": attr}
 
 
-def anatomic_mat_to_nifti(mat_path, out_path=None, slice_step_mm=None,
-                          origin_vox=None):
+def anatomic_mat_2_nifti(mat_path, out_path=None, slice_step_mm=None,
+                         origin_vox=None):
     """
     Convert `anatomic.mat` to a nii.gz (qform and sform set) plus a json
     sidecar.
@@ -95,11 +93,11 @@ def anatomic_mat_to_nifti(mat_path, out_path=None, slice_step_mm=None,
     **Example**
 
     ```python
-    img = anatomic_mat_to_nifti(anatomic_mat_path)
+    from fonduta.mat_2_nifti import anatomic_mat_2_nifti
+
+    img = anatomic_mat_2_nifti(anatomic_mat_path)
     nib.aff2axcodes(img.affine)   # ('I', 'R', 'P')
     ```
-
-    `anatomic_2_nifti` is an alias of this function.
     """
     mat_path = Path(mat_path)
     out_path = mat_path.with_suffix(".nii.gz") if out_path is None else Path(out_path)
@@ -128,7 +126,3 @@ def anatomic_mat_to_nifti(mat_path, out_path=None, slice_step_mm=None,
     print("Origin voxel (0b) :", origin)
     print_check(img, affine)   # expect axis codes ('I','R','P')
     return img
-
-
-# Alias so that `from anatomic_2_nifti import anatomic_2_nifti` also works
-anatomic_2_nifti = anatomic_mat_to_nifti

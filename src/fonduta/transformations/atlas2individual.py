@@ -2,24 +2,23 @@
 Warp Allen atlas volumes (Histology, Regions, Vascular) into subject space.
 
 Python port of `atlas2individual.m`. It works on the nii.gz files created by
-`atlas_mat_2_nifti` and `anatomic_2_nifti` (MATLAB array layout, json sidecars).
+`atlas_mat_2_nifti` and `anatomic_mat_2_nifti` (MATLAB array layout, json
+sidecars).
 
 The target space is either the whole anatomic grid or the single functional
 slice (plane `funcSlice(3)` of the anatomic).
 """
-import sys
 from pathlib import Path
 
 import nibabel as nib
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from fusi_transform import (  # noqa: E402
+from .fusi_transform import (
     load_attr, load_transf, load_anatomic_nii, load_atlas_nii,
     permute_scan, direction_permutation, interpolate3d, resampled_shape,
     warp_volume, fit_to_shape,
 )
-from nifti_geometry import (  # noqa: E402
+from ..shared.nifti_geometry import (
     print_check, save_nifti, slice_affine, write_sidecar,
 )
 
@@ -44,7 +43,7 @@ def atlas2individual(
     **Parameters**
 
     - `atlas` : `str`, `Path` or list of them.
-      Atlas nii.gz file(s), e.g. `allen_brain_atlas_regions.nii.gz`.
+      Atlas nii.gz file(s), e.g. `allen_regions.nii.gz`.
     - `anatomic` : `str` or `Path`.
       `anatomic.nii.gz`. Its json sidecar must be in the same folder.
     - `transf` : `str` or `Path`.
@@ -84,6 +83,8 @@ def atlas2individual(
     **Example**
 
     ```python
+    from fonduta.transformations import atlas2individual
+
     imgs = atlas2individual(
         atlas=[regions_path, histology_path],
         anatomic=anatomic_path,
@@ -216,7 +217,7 @@ def _field_name(atlas_path):
     Name of the atlas field stored in a nii.gz.
 
     It is read from the json sidecar. Without a sidecar it is derived from the
-    file name (`allen_brain_atlas_regions.nii.gz` gives `Regions`).
+    file name (`allen_regions.nii.gz` gives `Regions`).
     """
     try:
         return str(load_attr(atlas_path)["Field"])

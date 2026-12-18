@@ -2,8 +2,10 @@
 Shared helpers to turn MATLAB fUSI and atlas arrays into nii.gz files with a
 well-defined qform and sform.
 
-They are used by `anatomic_2_nifti`, `atlas_mat_2_nifti`, `atlas2individual`
-and `individual2atlas`, so that all volumes follow the same rules:
+They are used by `fonduta.mat_2_nifti` (`anatomic_mat_2_nifti`,
+`atlas_mat_2_nifti`) and `fonduta.transformations` (`atlas2individual`,
+`individual2atlas`, `fusi_transform`), so that all volumes follow the same
+rules:
 
 - Every root volume (a volume with no explicit origin information) has its
   centre, voxel index `(shape - 1) / 2`, placed at world `(0, 0, 0)` mm.

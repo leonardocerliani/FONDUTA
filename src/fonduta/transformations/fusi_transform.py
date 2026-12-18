@@ -2,7 +2,7 @@
 Shared library for the transformations between subject (individual) space and
 atlas space of fUSI data.
 
-It works on the nii.gz files created by `anatomic_2_nifti` and
+It works on the nii.gz files created by `anatomic_mat_2_nifti` and
 `atlas_mat_2_nifti`:
 
 - The arrays keep the MATLAB layout (no transposes), e.g. anatomic
@@ -22,15 +22,12 @@ Coordinate convention (identical to MATLAB `imwarp` / `affine3d`):
 - MATLAB is 1-based: subtract 1 for 0-based NumPy indices.
 """
 import json
-import sys
-from pathlib import Path
 
 import nibabel as nib
 import numpy as np
 from scipy.ndimage import map_coordinates
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from nifti_geometry import sidecar_path  # noqa: E402
+from ..shared.nifti_geometry import sidecar_path
 
 
 # ---------------------------------------------------------------------------

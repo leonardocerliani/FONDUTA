@@ -1,0 +1,51 @@
+---
+title: "template notebook"
+subtitle: "subtitle"
+format:
+  html:
+    theme: cerulean
+    toc: true
+    toc-depth: 3
+    code-fold: show
+    embed-resources: true
+jupyter: python3
+execute:
+  # Written without running anything. Set `eval: true` to run the notebook.
+  eval: true
+  warning: false
+---
+
+
+# Setup
+```{python}
+from pathlib import Path
+
+import nibabel as nib
+import numpy as np
+
+# fonduta is installed in .venv_fonduta in editable mode (`uv pip install -e .`)
+import fonduta
+from fonduta.pqnii import pqnii               # quick interactive viewer
+
+root_dir = Path("/data00/leonardo/github/FONDUTA")
+```
+
+Example: load the atlas
+```{python}
+from fonduta.transformations import load_atlas
+
+atlas = load_atlas()
+
+hist_cf = atlas["histology"]
+
+hist_nib = nib.load(atlas["histology_path"])
+
+print("nibabel shape : ", hist_nib.shape)
+print("confusius shape : ", hist_cf.shape)
+
+```
+
+
+```{python}
+pqnii(atlas["histology_path"])
+```

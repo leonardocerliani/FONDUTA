@@ -1,21 +1,19 @@
 """
-Convert the Allen atlas template (`allen_brain_atlas.mat`, MATLAB struct
-`atlas`) to nii.gz files, one per volume: Histology, Regions and Vascular.
+Convert the Allen atlas template (`allen.mat`, MATLAB struct `atlas`) to
+nii.gz files, one per volume: Histology, Regions and Vascular.
 
 The array layout is the MATLAB one, `(160, 264, 228)`, the same convention as
-`anatomic_2_nifti`. The affine maps these axes to world space using
+`anatomic_mat_2_nifti`. The affine maps these axes to world space using
 `atlas.Direction` and `atlas.VoxelSize` (um converted to mm). The origin is the
-volume centre by default (see `nifti_geometry`). The original dtypes are
-preserved (uint8, int16, float32).
+volume centre by default (see `fonduta.shared.nifti_geometry`). The original
+dtypes are preserved (uint8, int16, float32).
 """
-import sys
 from pathlib import Path
 
 import matio
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from nifti_geometry import (  # noqa: E402
+from ..shared.nifti_geometry import (
     ORIGIN_NOTE, _field, _json_safe,
     build_affine, print_check, save_nifti, write_sidecar,
 )
@@ -25,8 +23,7 @@ FIELDS = ("Histology", "Regions", "Vascular")
 
 def atlas_mat_2_nifti(mat_path, out_dir=None, fields=FIELDS, origin_vox=None):
     """
-    Convert `allen_brain_atlas.mat` to one nii.gz (plus json sidecar) per
-    volume.
+    Convert `allen.mat` to one nii.gz (plus json sidecar) per volume.
 
     sform and qform are identical, with code 1. The affine of this atlas has a
     negative determinant (direction `DV.AP.LR`), so `qfac` is `-1`.
@@ -34,7 +31,7 @@ def atlas_mat_2_nifti(mat_path, out_dir=None, fields=FIELDS, origin_vox=None):
     **Parameters**
 
     - `mat_path` : `str` or `Path`.
-      Path to `allen_brain_atlas.mat`.
+      Path to `allen.mat`.
     - `out_dir` : `str` or `Path`, optional.
       Output folder. Default: the folder of `mat_path`.
     - `fields` : iterable of `str`.
@@ -51,12 +48,15 @@ def atlas_mat_2_nifti(mat_path, out_dir=None, fields=FIELDS, origin_vox=None):
     **Output files**
 
     `<mat name>_histology.nii.gz`, `<mat name>_regions.nii.gz` and
-    `<mat name>_vascular.nii.gz` (e.g. `allen_brain_atlas_regions.nii.gz`),
-    each with a json sidecar.
+    `<mat name>_vascular.nii.gz` (e.g. `allen_regions.nii.gz`), each with a
+    json sidecar. These are the files read by
+    `fonduta.transformations.load_atlas`.
 
     **Example**
 
     ```python
+    from fonduta.mat_2_nifti import atlas_mat_2_nifti
+
     imgs = atlas_mat_2_nifti(atlas_mat_path)
     imgs["Regions"].shape   # (160, 264, 228)
     ```
@@ -109,7 +109,3 @@ def atlas_mat_2_nifti(mat_path, out_dir=None, fields=FIELDS, origin_vox=None):
         print_check(img, affine)   # expect axis codes ('I','P','R'), qfac -1
         imgs[name] = img
     return imgs
-
-
-# Alias with the other naming style
-atlas_mat_to_nifti = atlas_mat_2_nifti

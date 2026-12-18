@@ -1,0 +1,71 @@
+---
+title: "Migration from matlab"
+subtitle: "subtitle"
+format:
+  html:
+    theme: cerulean
+    toc: true
+    toc-depth: 3
+    code-fold: show
+    embed-resources: true
+jupyter: python3
+execute:
+  # Written without running anything. Set `eval: true` to run the notebook.
+  eval: true
+  warning: false
+---
+
+
+# Setup
+This is a minimal import section you will need to use fonduta.
+```{python}
+from pathlib import Path
+
+import nibabel as nib
+import numpy as np
+
+# fonduta is installed in .venv_fonduta in editable mode (`uv pip install -e .`)
+import fonduta
+from fonduta.pqnii import pqnii               # quick interactive viewer
+
+root_dir = Path("/data00/leonardo/github/FONDUTA")
+```
+
+# From .mat to nii.gz
+Previously the volumes (or slices) were saved in .mat. Now they are in nifti compressed (nii.gz) with an associated json sidecar which can be used to save useful information, e.g. the labels of the atlas or the anatomic slice chosen for functional acquisition.
+
+## Creating the atlas in .nii.gz
+This needs to be done only once, and it has already been done. The resulting files are in the `atlas_data` folder.
+
+```{python}
+from fonduta.mat_2_nifti import atlas_mat_2_nifti
+
+root_dir = Path("/data00/leonardo/github/FONDUTA")
+atlas_dir = root_dir / "src" / "fonduta" / "atlas_data"
+
+imgs = atlas_mat_2_nifti(atlas_dir / "allen.mat")
+```
+
+To make the access to the atlas easier, there is a specific function `load_atlas`. This loads the atlas as a dictionary with three entries: `histology`, `vasculature` and `regions`.
+
+```{python}
+from fonduta.transformations import load_atlas
+
+atlas = load_atlas()
+atlas.keys()
+```
+
+Conveniently, in the same dict there is also the path to the corresponding nii.gz image, so that we can load it with a simple viewer like pqnii
+
+```{python}
+from fonduta.pqnii import pqnii
+
+pqnii(
+  image_path = atlas["histology_path"],
+  overlay_path= atlas["vasculature_path"],
+  atlas_path=atlas["structures_path"],
+  colormap='hot'
+)
+```
+
+

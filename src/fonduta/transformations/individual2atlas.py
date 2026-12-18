@@ -3,23 +3,22 @@ Warp the subject's anatomic volume, or only the functional slice, into the
 Allen atlas space.
 
 Python port of `individual2atlas.m`. It works on the nii.gz files created by
-`atlas_mat_2_nifti` and `anatomic_2_nifti` (MATLAB array layout, json sidecars).
+`atlas_mat_2_nifti` and `anatomic_mat_2_nifti` (MATLAB array layout, json
+sidecars).
 
 In slice mode the slice is embedded in a zero volume at plane `funcSlice(3)`
 (as in the MATLAB code) and warped like a volume.
 """
-import sys
 from pathlib import Path
 
 import nibabel as nib
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from fusi_transform import (  # noqa: E402
+from .fusi_transform import (
     load_transf, load_anatomic_nii, load_atlas_nii,
     permute_scan, interpolate3d, warp_volume,
 )
-from nifti_geometry import print_check, save_nifti, write_sidecar  # noqa: E402
+from ..shared.nifti_geometry import print_check, save_nifti, write_sidecar
 
 
 def _load_slice_data(slice_data, anat_shape):
@@ -136,7 +135,7 @@ def individual2atlas(
     - `anatomic` : `str` or `Path`.
       `anatomic.nii.gz`. Its json sidecar must be in the same folder.
     - `template` : `str` or `Path`.
-      Any atlas nii.gz (e.g. `allen_brain_atlas_histology.nii.gz`). It gives
+      Any atlas nii.gz (e.g. `allen_histology.nii.gz`). It gives
       the output grid, affine, direction and voxel size.
     - `transf` : `str` or `Path`.
       `Transformation.mat` (the registration atlas <-> anatomic).
@@ -179,6 +178,8 @@ def individual2atlas(
     **Example**
 
     ```python
+    from fonduta.transformations import individual2atlas
+
     res = individual2atlas(
         anatomic=anatomic_path,
         template=histology_path,

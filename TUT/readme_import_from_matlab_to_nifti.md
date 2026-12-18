@@ -1,17 +1,17 @@
 # From MATLAB `.mat` volumes to `nii.gz`: a tutorial
 
 This tutorial explains how the fUSI anatomic volume (`anatomic.mat`) and the Allen
-atlas template (`allen_brain_atlas.mat`) are converted to `nii.gz`, and **why each
+atlas template (`allen.mat`) are converted to `nii.gz`, and **why each
 decision was taken**. The aim is that you can reproduce, check and, if needed,
 change the conversion without having to reverse-engineer the code.
 
 It was written for someone who knows MATLAB arrays well but has not worked with the
 NIfTI header before. Every statement about the code was read from the scripts in
-`src/`; statements about what a run prints are labelled **expected**, because this
-document was written without executing anything.
+`src/fonduta/`; statements about what a run prints are labelled **expected**, because
+this document was written without executing anything.
 
 > A runnable version of this tutorial is the notebook
-> `TUT/migration_from_mat_to_niigz_updated.qmd`. The follow-up tutorial,
+> `TUT/migration_from_mat_to_niigz.qmd`. The follow-up tutorial,
 > `readme_transformations.md`, explains how to move data between subject and atlas
 > space.
 
@@ -19,36 +19,34 @@ document was written without executing anything.
 
 ## 0. Where the code lives
 
-| File (in `src/`) | Role |
+| File (in `src/fonduta/`) | Role |
 |---|---|
-| `mat_2_nifti/anatomic_2_nifti.py` | `anatomic.mat` -> `anatomic.nii.gz` + `anatomic.json` |
-| `mat_2_nifti/atlas_mat_2_nifti.py` | `allen_brain_atlas.mat` -> one nii.gz + json per volume |
-| `mat_2_nifti/nifti_geometry.py` | Shared helpers: direction string -> affine, origin rule, sform/qform, sidecar |
+| `mat_2_nifti/anatomic_mat_2_nifti.py` | `anatomic.mat` -> `anatomic.nii.gz` + `anatomic.json` |
+| `mat_2_nifti/atlas_mat_2_nifti.py` | `allen.mat` -> one nii.gz + json per volume |
 | `mat_2_nifti/mat_utils.py` | Helpers to inspect `matio` structures |
-| `setup_path.py` | Puts every subfolder of `src/` on `sys.path` |
+| `shared/nifti_geometry.py` | Shared helpers: direction string -> affine, origin rule, sform/qform, sidecar |
+| `atlas_data/` | `allen.mat` and the `allen_*.nii.gz` made from it |
 
-Note that `nifti_geometry.py` exists both in `src/mat_2_nifti/` and in `src/atlas/`.
-The two copies were identical when this was written. Keep them identical, or keep
-only one (see section 9).
-
-Set up a notebook like this:
+`fonduta` is installed in `.venv_fonduta` in editable mode (`uv pip install -e .`
+from the repo root, once). Set up a notebook like this:
 
 ```python
-import sys
 from pathlib import Path
 
-root_dir = Path("/data00/leonardo/github/FONDUTA")
-src_dir = root_dir / "src"
+import fonduta
+from fonduta.pqnii import pqnii
 
-sys.path.append(str(src_dir))             # so that `setup_path` can be found
-from setup_path import add_src_to_path
-add_src_to_path()                          # now every script in src/ is importable
+root_dir = Path("/data00/leonardo/github/FONDUTA")
 ```
 
-`sys.path.insert(0, src_dir)` alone is **not** enough: Python never looks into
-subfolders, so `from anatomic_2_nifti import ...` would fail with
-`ModuleNotFoundError`. `append` (and not `insert(0, ...)`) is used so that installed
-packages keep priority over files in `src/`.
+A function can be called through its subpackage, or imported from it:
+
+```python
+img = fonduta.mat_2_nifti.anatomic_mat_2_nifti(path)
+
+from fonduta.mat_2_nifti import anatomic_mat_2_nifti
+img = anatomic_mat_2_nifti(path)
+```
 
 ---
 
@@ -151,7 +149,7 @@ volume is acquired, registered to the atlas, and then **one** of its slices is c
 for the functional acquisition. Without `funcSlice(3)` we could not tell where that
 slice sits in the anatomic volume.
 
-### 3.2 `allen_brain_atlas.mat`
+### 3.2 `allen.mat`
 
 | Field | Value | Exported? |
 |---|---|---|
@@ -211,7 +209,7 @@ the `.mat`. Some viewers warn about left-handed grids.
 You can check the logic yourself, with no file at all:
 
 ```python
-from nifti_geometry import build_affine
+from fonduta.shared.nifti_geometry import build_affine
 import nibabel as nib, numpy as np
 
 aff, origin = build_affine("DV.LR.AP", [0.0512, 0.1, 0.25], (158, 90, 19))
@@ -294,7 +292,7 @@ check.
 > **Warning for older code.** An earlier version of the transformation scripts
 > assumed the colleague's layout: anatomic `(90, 158, 19)` and atlas
 > `(228, 160, 264)`. Files in the new layout are not compatible with that code. The
-> scripts in `src/atlas/` were rewritten for the new layout. If you ever meet an old
+> scripts in `src/fonduta/transformations/` were rewritten for the new layout. If you ever meet an old
 > nii.gz in the old layout, convert it from the `.mat` again instead of transposing
 > by hand.
 
@@ -308,16 +306,15 @@ anatomic is saved as `float32`.
 ### 7.1 Anatomic
 
 ```python
-from anatomic_2_nifti import anatomic_2_nifti
+from fonduta.mat_2_nifti import anatomic_mat_2_nifti
 
-anatomic_img = anatomic_2_nifti(anatomic_path / "anatomic.mat")
+anatomic_img = anatomic_mat_2_nifti(anatomic_path / "anatomic.mat")
 ```
 
 - **Output location**: same folder and name as the `.mat`, i.e. `anatomic.nii.gz`
   and `anatomic.json` next to `anatomic.mat`. `out_path=` overrides it.
 - `slice_step_mm=` overrides the voxel size of the third axis (default 0.25 mm).
 - `origin_vox=` overrides the origin (default: the centre).
-- `anatomic_2_nifti` is an alias of `anatomic_mat_to_nifti`.
 
 **Expected printout** (the exact formatting may differ):
 
@@ -335,18 +332,19 @@ qform == sform    : True
 ### 7.2 Atlas
 
 ```python
-from atlas_mat_2_nifti import atlas_mat_2_nifti
+from fonduta.mat_2_nifti import atlas_mat_2_nifti
 
-atlas_imgs = atlas_mat_2_nifti(atlas_data_path / "allen_brain_atlas.mat")
+atlas_imgs = atlas_mat_2_nifti(atlas_data_path / "allen.mat")
 atlas_imgs["Regions"].shape       # (160, 264, 228)
 ```
 
-It writes three files next to the `.mat`, each with a sidecar:
+It writes three files next to the `.mat` (`src/fonduta/atlas_data/`), each with a
+sidecar. These are the files read by `fonduta.transformations.load_atlas`:
 
 ```
-allen_brain_atlas_histology.nii.gz / .json
-allen_brain_atlas_regions.nii.gz   / .json
-allen_brain_atlas_vascular.nii.gz  / .json
+allen_histology.nii.gz / .json
+allen_regions.nii.gz   / .json
+allen_vascular.nii.gz  / .json
 ```
 
 Options: `out_dir=`, `fields=("Histology", "Regions")` to export only some, and
@@ -386,7 +384,7 @@ For the anatomic (values from the dataset used here):
 Things to know when you read it back:
 
 - Values are nested (`[[...]]`) and floats (`10.0`), because of how `matio` returns
-  MATLAB matrices. The loaders in `src/atlas/fusi_transform.py` flatten them and cast
+  MATLAB matrices. The loaders in `src/fonduta/transformations/fusi_transform.py` flatten them and cast
   `funcSlice(3)` to an integer.
 - `funcSlice` keeps the **MATLAB 1-based** values. The third number, `10`, is
   `[:, :, 9]` in Python.
@@ -432,11 +430,6 @@ transformation scripts, so **never delete the json files**.
 4. **`infoRegions` and `Lines`** of the atlas are not exported. `infoRegions`
    probably holds the names of the region ids, which a viewer needs to label
    `Regions`. Not checked.
-5. **Duplicate `nifti_geometry.py`** in `src/atlas/` and `src/mat_2_nifti/`. Whichever
-   folder comes first on `sys.path` wins, silently. Keep one copy.
-6. **`src/atlas/load_atlas.py`** loads `allen_histology.nii.gz`, `allen_vascular.nii.gz`
-   and `allen_regions.nii.gz` (older names, via ConfUSIus). The converter writes
-   `allen_brain_atlas_*.nii.gz`. They are different files, do not mix them up.
 
 ---
 

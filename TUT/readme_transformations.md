@@ -3,15 +3,15 @@
 This tutorial explains how the fUSI anatomic volume, the functional slice and the
 Allen atlas are related through `Transformation.mat`, how the original MATLAB tools
 (`individual2atlas.m`, `atlas2individual.m`, `interpolate3D.m`, `permuteScan.m`) work,
-and how the Python port in `src/atlas/` reproduces them on the `nii.gz` files created
-in the first tutorial (`readme_import_from_matlab_to_nifti.md`).
+and how the Python port in `src/fonduta/transformations/` reproduces them on the
+`nii.gz` files created in the first tutorial (`readme_import_from_matlab_to_nifti.md`).
 
-Every statement about the code was read from the scripts in `src/atlas/`.
-Statements about what a run prints are labelled **expected**: this document was
-written without executing anything.
+Every statement about the code was read from the scripts in
+`src/fonduta/transformations/`. Statements about what a run prints are labelled
+**expected**: this document was written without executing anything.
 
 > A notebook version with the code cells is
-> `TUT/transformation_to_and_from_atlas_updated.qmd`.
+> `TUT/transformation_to_and_from_atlas.qmd`.
 
 ---
 
@@ -248,10 +248,10 @@ from the file.
 ## 4. Atlas -> slice: use it
 
 ```python
-from atlas2individual import atlas2individual
+from fonduta.transformations import atlas2individual
 
 imgs = atlas2individual(
-    atlas=atlas_dir / "allen_brain_atlas_regions.nii.gz",
+    atlas=atlas_dir / "allen_regions.nii.gz",
     anatomic=anatomic_dir / "anatomic.nii.gz",
     transf=anatomic_dir / "Transformation.mat",
     mode="slice",
@@ -282,11 +282,11 @@ produces a slab.
 ## 5. Individual -> atlas: use it
 
 ```python
-from individual2atlas import individual2atlas
+from fonduta.transformations import individual2atlas
 
 res = individual2atlas(
     anatomic=anatomic_dir / "anatomic.nii.gz",
-    template=atlas_dir / "allen_brain_atlas_histology.nii.gz",
+    template=atlas_dir / "allen_histology.nii.gz",
     transf=anatomic_dir / "Transformation.mat",
     mode="slice",
 )
@@ -370,9 +370,9 @@ def extract_func_slice(anatomic_path, out_path=None, slice_index=None):
 ## 7. Pitfalls and what to keep in mind
 
 1. **Old layouts.** The previous scripts assumed the nii in a transposed layout
-   (anatomic `(90, 158, 19)`, atlas `(228, 160, 264)`) with fixed names
-   (`allen_histology.nii.gz`...). The current scripts need the files from the
-   converters of the first tutorial (MATLAB layout, sidecars). Do not mix them.
+   (anatomic `(90, 158, 19)`, atlas `(228, 160, 264)`). The current scripts need the
+   files from the converters of the first tutorial (MATLAB layout, sidecars). Do not
+   mix them.
 2. **Sidecars are mandatory.** `Direction`, `VoxelSize`, `Data_shape`, `funcSlice` and
    `Field` come from them.
 3. **`M` is for the 3rd axis voxel size of 250 um.** The registration was computed
@@ -381,14 +381,12 @@ def extract_func_slice(anatomic_path, out_path=None, slice_index=None):
    reconsidering `M` (see the open issue in the first tutorial).
 4. **Dorsal = superior** is an assumption for the nii header only. It does not enter
    the transformation, which works on the `Direction` letters.
-5. **Duplicate modules.** `nifti_geometry.py` exists in `src/atlas/` and in
-   `src/mat_2_nifti/`. Keep the copies identical.
-6. **`src/atlas/load_atlas.py`** loads `allen_histology.nii.gz`, `allen_regions.nii.gz`
-   and `allen_vascular.nii.gz` through ConfUSIus. These are different files from the
-   `allen_brain_atlas_*.nii.gz` made by `atlas_mat_2_nifti`.
-7. **Memory and time.** `warp_volume` loops over the first axis of the output
+5. **`fonduta.transformations.load_atlas`** loads `allen_histology.nii.gz`,
+   `allen_regions.nii.gz` and `allen_vascular.nii.gz` from `src/fonduta/atlas_data/`
+   through ConfUSIus. They are the files made by `atlas_mat_2_nifti` from `allen.mat`.
+6. **Memory and time.** `warp_volume` loops over the first axis of the output
    grid; it is slow for large volumes but uses little memory.
-8. **Not run.** None of the code in these tutorials was run while writing them. The
+7. **Not run.** None of the code in these tutorials was run while writing them. The
    numbers marked **expected** are derived from the code, and the first run should
    confirm them.
 
