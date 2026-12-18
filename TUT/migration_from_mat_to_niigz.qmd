@@ -42,7 +42,6 @@ root_dir = Path("/data00/leonardo/github/FONDUTA")
 anatomic_dir = root_dir / "sample_data" / "Data_analysis" / "run-113409"
 atlas_dir = root_dir / "src" / "fonduta" / "atlas_data"
 
-print(fonduta.__file__)               # expected: .../FONDUTA/src/fonduta/__init__.py
 ```
 
 # 1. qform and sform in practice

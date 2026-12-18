@@ -43,7 +43,8 @@ from fonduta.mat_2_nifti import atlas_mat_2_nifti
 root_dir = Path("/data00/leonardo/github/FONDUTA")
 atlas_dir = root_dir / "src" / "fonduta" / "atlas_data"
 
-imgs = atlas_mat_2_nifti(atlas_dir / "allen.mat")
+imgs = atlas_mat_2_nifti(atlas_dir / "allen.mat");
+imgs
 ```
 
 To make the access to the atlas easier, there is a specific function `load_atlas`. This loads the atlas as a dictionary with three entries: `histology`, `vasculature` and `regions`.
@@ -66,6 +67,50 @@ pqnii(
   atlas_path=atlas["structures_path"],
   colormap='hot'
 )
+```
+
+
+## Converting anatomic.mat to nii.gz
+Also the anatomic.mat is converted to a nii.gz. This is a good moment to show also how to import other images or in general structures from matlab.
+
+First we can load the .mat file with matio, and inspect the values stored in it, e.g. which slice was selected for functional acquisition
+```{python}
+import matio  # to read matlab .mat
+from fonduta.mat_2_nifti.mat_utils import matio_to_dict, matio_show_dict
+
+anatomic_dir = root_dir / "sample_data" / "Data_analysis" / "run-113409"
+
+anatomic_mat = matio.load_from_mat(anatomic_dir / "anatomic.mat")["anatomic"]
+
+anatomic_dict = matio_to_dict(anatomic_mat)
+matio_show_dict(anatomic_dict)
+
+funcSlice = int(anatomic_mat["funcSlice"][0,0].ravel()[-1])
+print(f"the slice {funcSlice} was selected for functional acquisition")
+print(f"Note that the slice {funcSlice} in matlab should be indexed as {funcSlice - 1} in python!")
+```
+
+Now we can transform the .mat to a nii.gz in the same location and with the same name, and extension .nii.gz (plus json sidecar)
+```{python}
+from fonduta.mat_2_nifti import anatomic_mat_2_nifti
+
+anatomic_nii = anatomic_mat_2_nifti(anatomic_dir / "anatomic.mat")
+anatomic_nii
+
+pqnii(anatomic_dir / "anatomic.nii.gz")
+```
+
+
+And now we can inspect the slice that was selected for functional acquisition by reading it from the json sidecar file.
+```{python}
+import json
+
+with open(anatomic_dir / "anatomic.json") as f:
+    sidecar = json.load(f)
+
+funcSlice = int(sidecar["attr"]["funcSlice"][0][-1])
+print(f"the slice {funcSlice} was selected for functional acquisition")
+print(f"Note that the slice {funcSlice} in matlab should be indexed as {funcSlice - 1} in python!")
 ```
 
 
