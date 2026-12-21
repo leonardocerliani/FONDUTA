@@ -1,0 +1,100 @@
+---
+title: "Loading fusi data folders"
+format:
+  html:
+    theme: cerulean
+    toc: true
+    toc-depth: 3
+    code-fold: show
+    embed-resources: true
+jupyter: python3
+execute:
+  # Written without running anything. Set `eval: true` to run the notebook.
+  eval: true
+  warning: false
+---
+
+# Motivation
+The matlab code base uses a `Datapath.m` matlab script to load the data. We migrated the content of that file into the `fUSI_data_location_STORM.csv` file, which should be kept updated manually when new data are added.
+
+> `fUSI_data_location_STORM.csv` is the single source of truth for the location of the data for the foreseable future.
+
+After migrating the content of that file to `fUSI_data_location_STORM.csv`, we have now a dedicated function `load_fusi_data` which returns the path to the anatomical and functional data in the `Data_analysis` folder.
+
+There were several inconsistencies in the location of the `PDI.mat`, and we cannot exclude accidental changes in the future, therefore when the function is called, it always checks on the disk that the folders and PDI.mat files are present. The latter is done using the function `check_fusi_data()`, which can be called separately.
+
+`load_fusi_data()` returns a pandas dataframe. It can be called:
+- with no arguments : loads all the datasets available
+- with the project name as argument, which currently is one of `fUSIEmotionalContagion`, `fUSIMethodsPaper` or `USS`.
+
+
+# Setup
+This is a minimal import section you will need to use fonduta.
+```{python}
+#| code-fold: true
+%load_ext autoreload
+%autoreload 2
+
+from pathlib import Path
+
+import nibabel as nib
+import numpy as np
+
+# fonduta is installed in .venv_fonduta in editable mode (`uv pip install -e .`)
+import fonduta
+from fonduta.pqnii import pqnii               # quick interactive viewer
+
+root_dir = Path("/data00/leonardo/github/FONDUTA")
+```
+
+
+# Checking repository data
+
+```{python}
+from fonduta.fUSI_data_load import load_fusi_data, check_fusi_data
+from itables import show
+
+data_report = check_fusi_data(show_problems=False);
+
+show(
+    data_report,
+    column_filters="header",
+    pageLength=10,
+    scrollX=True,
+)
+
+# Inspect all records where something is missing
+data_report[(data_report == "NO").any(axis=1)];
+
+# Dig deeper to see where the PDI.mat is missing, and where it is present
+data_report[data_report["PDI_mat_exists"] == "NO"];
+data_report[data_report["PDI_mat_exists"] != "NO"];
+
+# Alternative, more readable (IMHO)
+(data_report
+  .query("project == 'fUSIMethodsPaper'")
+  .query("PDI_mat_exists != 'NO'")
+);
+```
+
+
+# Loading the data
+
+## From a specific project
+Can be either fUSIEmotionalContagion, fUSIMethodsPaper or USS.
+If some part are missing (e.g. the `PDI.mat`) a report is displayed on screen.
+
+```{python}
+data_contagion = load_fusi_data(project="fUSIEmotionalContagion");
+
+# data_methodpaper = load_fusi_data(project="fUSIMethodsPaper");
+
+# data_USS = load_fusi_data(project="USS");
+
+```
+
+## Load all available data from any project
+
+```{python}
+all_data = load_fusi_data();
+```
