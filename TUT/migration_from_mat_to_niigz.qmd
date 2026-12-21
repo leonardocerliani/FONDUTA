@@ -1,6 +1,5 @@
 ---
-title: "From MATLAB .mat volumes to nii.gz"
-subtitle: "qform, sform, origin and json sidecar"
+title: "Migration from storing volumes in .mat to .nii.gz"
 format:
   html:
     theme: cerulean
@@ -11,175 +10,127 @@ format:
 jupyter: python3
 execute:
   # Written without running anything. Set `eval: true` to run the notebook.
-  eval: false
+  eval: true
   warning: false
 ---
 
-This notebook converts `anatomic.mat` and `allen.mat` to `nii.gz` and
-explains each decision. The long explanation is in `readme_import_from_matlab_to_nifti.md`.
-The next notebook, `transformation_to_and_from_atlas.qmd`, uses the files made here.
-
-Statements about printed output are labelled **expected**: they were derived from the code,
-not from a run.
 
 # Setup
-
-`fonduta` is installed in `.venv_fonduta` in editable mode (`uv pip install -e .` from
-the repo root, once), so a plain `import fonduta` works and edits to `src/fonduta/`
-are picked up after restarting the kernel.
-
+This is a minimal import section you will need to use fonduta.
 ```{python}
+%load_ext autoreload
+%autoreload 2
+
 from pathlib import Path
 
 import nibabel as nib
 import numpy as np
-import matio                          # reads the .mat files
 
+# fonduta is installed in .venv_fonduta in editable mode (`uv pip install -e .`)
 import fonduta
-from fonduta.pqnii import pqnii       # quick interactive viewer
+from fonduta.pqnii import pqnii               # quick interactive viewer
 
 root_dir = Path("/data00/leonardo/github/FONDUTA")
-anatomic_dir = root_dir / "sample_data" / "Data_analysis" / "run-113409"
+```
+
+# From .mat to nii.gz
+Previously the volumes (or slices) were saved in .mat. Now they are in nifti compressed (nii.gz) with an associated json sidecar which can be used to save useful information, e.g. the labels of the atlas or the anatomic slice chosen for functional acquisition.
+
+## Creating the atlas in .nii.gz
+This needs to be done only once, and it has already been done. The resulting files are in the `atlas_data` folder.
+
+```{python}
+from fonduta.mat_2_nifti import atlas_mat_2_nifti
+
 atlas_dir = root_dir / "src" / "fonduta" / "atlas_data"
 
+imgs = atlas_mat_2_nifti(atlas_dir / "allen.mat");
+imgs
 ```
 
-# 1. qform and sform in practice
-
-Both forms store the voxel -> world (RAS+, mm) mapping. We write both with the same
-affine and code 1 ("scanner", a local frame). Code 2, 3 or 4 would claim a registration
-to an atlas that does not exist yet.
-
-The orientation comes from the `Direction` string and can be tested without any file.
-`build_affine` returns the affine and the origin voxel used.
+To make the access to the atlas easier, there is a specific function `load_atlas`. This loads the atlas as a dictionary with three entries: `histology`, `vasculature` and `regions`.
 
 ```{python}
-from fonduta.shared.nifti_geometry import build_affine
+from fonduta.transformations import load_atlas
 
-# anatomic: DV.LR.AP, voxel sizes in mm
-aff_anat, origin_anat = build_affine("DV.LR.AP", [0.0512, 0.1, 0.25], (158, 90, 19))
-print(nib.aff2axcodes(aff_anat))            # expected: ('I', 'R', 'P')
-print(np.linalg.det(aff_anat[:3, :3]) > 0)  # expected: True  -> qfac = +1
-print(origin_anat)                          # expected: [78.5 44.5  9. ]
-print(aff_anat[:3, 3])                      # expected: [-4.45  2.25  4.0192]
-
-# atlas: DV.AP.LR
-aff_atl, origin_atl = build_affine("DV.AP.LR", [0.05, 0.05, 0.05], (160, 264, 228))
-print(nib.aff2axcodes(aff_atl))             # expected: ('I', 'P', 'R')
-print(np.linalg.det(aff_atl[:3, :3]) < 0)   # expected: True  -> qfac = -1
-print(aff_atl[:3, 3])                       # expected: [-5.675  6.575  3.975]
+atlas = load_atlas()
+atlas.keys()
 ```
 
-`nib.aff2axcodes` tells, for every array axis, the world direction in which the index
-increases. It is the fastest sanity check. The atlas has a negative determinant: a
-quaternion cannot store it, so the qform keeps it in `qfac = -1`. Both forms still
-describe the same affine.
+Conveniently, in the same dict there is also the path to the corresponding nii.gz image, so that we can load it with a simple viewer like pqnii.
 
-# 2. Look inside the .mat files
-
-`matio` wraps every MATLAB field in a 1x1 object array, hence the `[0, 0]`.
+Note that in pqnii you can manually import a file with labels, so that when you click on a region, the ID, acronym and full name are displayed. When loading the atlas from the atlas data, these labels are automatically imported from the `allen_regions.labels` file. However in a subsequent version we will put them in the json side
 
 ```{python}
+from fonduta.pqnii import pqnii
+
+pqnii(
+  image_path = atlas["histology_path"],
+  overlay_path= atlas["vasculature_path"],
+  atlas_path=atlas["structures_path"],
+  colormap='hot'
+)
+```
+
+
+## Converting anatomic.mat to nii.gz
+Also the anatomic.mat is converted to a nii.gz. This is a good moment to show also how to import other images or in general structures from matlab.
+
+First we can load the .mat file with matio, and inspect the values stored in it, e.g. which slice was selected for functional acquisition
+```{python}
+import matio  # to read matlab .mat
+from fonduta.mat_2_nifti.mat_utils import matio_to_dict, matio_show_dict
+
+anatomic_dir = root_dir / "sample_data" / "Data_analysis" / "run-113409"
+
 anatomic_mat = matio.load_from_mat(anatomic_dir / "anatomic.mat")["anatomic"]
-print(anatomic_mat["Data"][0, 0].shape)        # expected: (158, 90, 19)
-print(anatomic_mat["Direction"][0, 0])         # 'DV.LR.AP'
-print(anatomic_mat["funcSlice"][0, 0])         # [79 45 10]: MATLAB, 1-based
+
+anatomic_dict = matio_to_dict(anatomic_mat)
+matio_show_dict(anatomic_dict)
+
+funcSlice = int(anatomic_mat["funcSlice"][0,0].ravel()[-1])
+print(f"the slice {funcSlice} was selected for functional acquisition")
+print(f"Note that the slice {funcSlice} in matlab should be indexed as {funcSlice - 1} in python!")
 ```
 
-```{python}
-atlas_mat = matio.load_from_mat(atlas_dir / "allen.mat")["atlas"]
-print(atlas_mat["Histology"][0, 0].shape)      # expected: (160, 264, 228)
-```
-
-# 3. anatomic -> nii.gz
-
-Import the function from its subpackage:
-
+Now we can transform the .mat to a nii.gz in the same location and with the same name, and extension .nii.gz (plus json sidecar)
 ```{python}
 from fonduta.mat_2_nifti import anatomic_mat_2_nifti
 
-anatomic_img = anatomic_mat_2_nifti(anatomic_dir / "anatomic.mat")
+anatomic_nii = anatomic_mat_2_nifti(anatomic_dir / "anatomic.mat")
+anatomic_nii
+
+pqnii(anatomic_dir / "anatomic.nii.gz")
 ```
 
-- The files are saved next to the .mat: `anatomic.nii.gz` and `anatomic.json`.
-- Expected printout: shape `(158, 90, 19)`, axis codes `('I', 'R', 'P')`, zooms
-  `(0.0512, 0.1, 0.25)`, `qfac = 1.0`, `qform == sform: True`.
-- The array keeps the MATLAB layout (no transpose); the affine absorbs the axis order.
-- Options: `out_path=`, `slice_step_mm=` (third voxel size, see the open issue below),
-  `origin_vox=`.
 
-# 4. atlas -> nii.gz
-
-The same kind of call, this time through `fonduta.` without a separate import:
-
-```{python}
-atlas_imgs = fonduta.mat_2_nifti.atlas_mat_2_nifti(atlas_dir / "allen.mat")
-atlas_imgs["Regions"].shape                    # expected: (160, 264, 228)
-```
-
-It writes `allen_{histology,regions,vascular}.nii.gz` with a sidecar each into
-`src/fonduta/atlas_data/`, keeping the dtypes (uint8, int16, float32). These are the files
-read by `fonduta.transformations.load_atlas`. Expected printout for each: axis codes
-`('I', 'P', 'R')`, negative determinant, `qfac = -1.0`, `qform == sform: True`.
-
-# 5. The json sidecar
-
-NIfTI has no place for most MATLAB fields. The sidecar keeps them under one key, `attr`.
-`funcSlice` is the essential one: its third number is the plane chosen for the functional run.
-
+And now we can inspect the slice that was selected for functional acquisition by reading it from the json sidecar file.
 ```{python}
 import json
 
 with open(anatomic_dir / "anatomic.json") as f:
-    attr = json.load(f)["attr"]
+    sidecar = json.load(f)
 
-print(list(attr))
-print(attr["Data_shape"])         # expected: [158, 90, 19]
-print(attr["funcSlice"])          # nested list of floats, e.g. [[79.0, 45.0, 10.0]]
-
-func_plane = int(round(np.asarray(attr["funcSlice"]).ravel()[2]))
-print(func_plane, "-> index", func_plane - 1, "in Python")    # expected: 10 -> index 9
+funcSlice = int(sidecar["attr"]["funcSlice"][0][-1])
+print(f"the slice {funcSlice} was selected for functional acquisition")
+print(f"Note that the slice {funcSlice} in matlab should be indexed as {funcSlice - 1} in python!")
 ```
 
-Values are nested and floats because of how `matio` returns MATLAB matrices; the loaders
-in `fonduta/transformations/fusi_transform.py` flatten them and cast `funcSlice(3)` to an integer. Never delete
-the json files: the transformation code reads `Direction`, `VoxelSize`, `Data_shape`
-and `funcSlice` from them.
 
-# 6. The origin
 
-Neither .mat says where the origin is. For every root volume the centre,
-voxel index `(shape - 1) / 2`, is placed at world (0, 0, 0). The ITK-SNAP header of
-`anatomic.nii.gz` shows `srow_x = 0 0.1 0 -4.45`, `srow_y = 0 0 -0.25 2.25`,
-`srow_z = -0.0512 0 0 4.0192`, matching section 1.
+# Loading data and checking data presence/consistency with the tsv
 
-Two volumes centred like this are **not aligned with each other**; the link between
-them is `Transformation.mat`. To change the origin, pass `origin_vox=(i, j, k)`
-(0-based), e.g. `(0, 0, 0)` for the atlas corner.
-
-# 7. Check the result
+This is a mess: in some cases the PDI and prepPDI are in the `Functional` subdir and in other they are in the main dir...
 
 ```{python}
-img = nib.load(anatomic_dir / "anatomic.nii.gz")
-print(nib.aff2axcodes(img.affine))                    # expected: ('I', 'R', 'P')
-print(img.header.get_zooms())                         # expected: (0.0512, 0.1, 0.25)
-print(img.header.get_sform(coded=True))
-print(img.header.get_qform(coded=True))
-print(np.allclose(img.header.get_qform(), img.header.get_sform()))   # expected: True
+from fonduta.fUSI_data_load import load_fusi_data, check_fusi_data
+
+data_report = check_fusi_data()
+data_report[(data_report == "NO").any(axis=1)]
+
+
+
+data_contagion = load_fusi_data(project="fUSIEmotionalContagion")
+data_contagion
+
 ```
-
-```{python}
-pqnii(anatomic_dir / "anatomic.nii.gz")
-pqnii(atlas_dir / "allen_regions.nii.gz")
-```
-
-In ITK-SNAP, S must be at the top and I at the bottom of the coronal and sagittal
-views. R drawn on the left is the radiological convention, not a flip.
-
-# Open issues
-
-1. **Third axis: 0.25 or 0.1 mm?** `VoxelSize(3) = 250 um` but `Planes` steps by 0.1 mm.
-   The header uses 0.25 mm because the registration was made with 250 um. `slice_step_mm=0.1`
-   changes only the header.
-2. **Dorsal = superior** is an assumption that cannot be checked from the file.
-3. **`infoRegions` and `Lines`** of the atlas are not exported yet.

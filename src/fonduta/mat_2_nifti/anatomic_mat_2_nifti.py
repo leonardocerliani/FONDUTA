@@ -124,5 +124,5 @@ def anatomic_mat_2_nifti(mat_path, out_path=None, slice_step_mm=None,
     print("Sidecar           :", json_path)
     print("Direction string  :", direction)
     print("Origin voxel (0b) :", origin)
-    print_check(img, affine)   # expect axis codes ('I','R','P')
+    # print_check(img, affine)   # expect axis codes ('I','R','P')
     return img

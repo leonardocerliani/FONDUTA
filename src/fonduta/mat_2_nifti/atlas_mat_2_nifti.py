@@ -106,6 +106,6 @@ def atlas_mat_2_nifti(mat_path, out_dir=None, fields=FIELDS, origin_vox=None):
         print("Sidecar           :", json_path)
         print("Direction string  :", direction)
         print("Origin voxel (0b) :", origin)
-        print_check(img, affine)   # expect axis codes ('I','P','R'), qfac -1
+        # print_check(img, affine)   # expect axis codes ('I','P','R'), qfac -1
         imgs[name] = img
     return imgs

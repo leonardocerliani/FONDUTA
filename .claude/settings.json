@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.venv_fonduta/**)",
+      "Read(**/*.mat)",
+      "Read(**/*.nii.gz)",
+      "Edit(./sample_data/**)",
+      "Edit(./src/fonduta/fUSI_data_location_STORM.tsv)"
+    ],
+    "ask": [
+      "Bash(quarto render:*)"
+    ]
+  }
+}
