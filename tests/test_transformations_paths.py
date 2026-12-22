@@ -79,22 +79,29 @@ def test_individual2atlas_save_false_gives_none_paths(fake):
     assert not (fake / "out").exists()
 
 
-def test_atlas2individual_returns_image_and_path_per_field(fake):
-    imgs = atlas2individual(
+def test_atlas2individual_returns_image_and_path(fake):
+    res = atlas2individual(
         atlas=fake / "allen_regions.nii.gz", anatomic=fake / "anatomic.nii.gz",
         transf=fake / "T.mat", mode="slice", out_dir=fake / "out",
     )
-    assert list(imgs) == ["Regions"]
-    entry = imgs["Regions"]
-    assert entry["path"] == fake / "out" / "slice_atlas_2_anatomic_Regions.nii.gz"
-    assert entry["path"].exists()
-    assert entry["image"].shape == (SHAPE[0], SHAPE[1], 1)
+    assert set(res) == {"image", "path"}
+    assert res["path"] == fake / "out" / "slice_atlas_2_anatomic_Regions.nii.gz"
+    assert res["path"].exists()
+    assert res["image"].shape == (SHAPE[0], SHAPE[1], 1)
+
+
+def test_atlas2individual_rejects_a_list(fake):
+    with pytest.raises(TypeError, match="once per atlas"):
+        atlas2individual(
+            atlas=[fake / "a.nii.gz", fake / "b.nii.gz"], anatomic=fake / "anatomic.nii.gz",
+            transf=fake / "T.mat", out_dir=fake / "out",
+        )
 
 
 def test_atlas2individual_save_false_gives_none_path(fake):
-    imgs = atlas2individual(
+    res = atlas2individual(
         atlas=fake / "allen_regions.nii.gz", anatomic=fake / "anatomic.nii.gz",
         transf=fake / "T.mat", mode="volume", save=False, out_dir=fake / "out",
     )
-    assert imgs["Regions"]["path"] is None
-    assert imgs["Regions"]["image"].shape == SHAPE
+    assert res["path"] is None
+    assert res["image"].shape == SHAPE

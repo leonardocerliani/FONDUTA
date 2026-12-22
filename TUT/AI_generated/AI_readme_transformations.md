@@ -250,19 +250,18 @@ from the file.
 ```python
 from fonduta.transformations import atlas2individual
 
-imgs = atlas2individual(
+res = atlas2individual(
     atlas=atlas_dir / "allen_regions.nii.gz",
     anatomic=anatomic_dir / "anatomic.nii.gz",
     transf=anatomic_dir / "Transformation.mat",
     mode="slice",
 )
-regions = imgs["Regions"]["image"]   # nibabel image, shape (158, 90, 1)
-regions_path = imgs["Regions"]["path"]  # saved nii.gz (None if save=False)
+regions = res["image"]   # nibabel image, shape (158, 90, 1)
+regions_path = res["path"]  # saved nii.gz (None if save=False)
 ```
 
-- `atlas` can be a list: `[regions_path, histology_path, vascular_path]`. The result
-  is a dict keyed by field name (`"Regions"`, `"Histology"`, ...), each a dict
-  with `"image"` and `"path"`.
+- `atlas` is one path. For several atlases (regions, histology, vascular), call the
+  function once per atlas. The result is a dict with `"image"` and `"path"`.
 - **Interpolation:** `"nearest"` by default. It keeps `Regions` as integer ids (a
   linear interpolation would invent labels that do not exist) and is what the MATLAB
   code does. With `"linear"` a warning is printed for integer inputs.

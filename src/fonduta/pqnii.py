@@ -60,6 +60,25 @@ def _parse_label_file(label_path):
     return labels
 
 
+def _labels_from_sidecar(nii_path):
+    """Reads `attr["labels"]` (`{"id": {"name", "acronym"}}`) from the json sidecar of a nii.gz.
+
+    Returns `{}` if there is no sidecar or no `labels` in it. A malformed block prints a warning.
+    """
+    name = Path(nii_path).name
+    stem = name[:-7] if name.endswith(".nii.gz") else Path(nii_path).stem
+    json_path = Path(nii_path).with_name(stem + ".json")
+    if not json_path.exists():
+        return {}
+    try:
+        with open(json_path, "r", encoding="utf-8") as f:
+            labels = json.load(f).get("attr", {}).get("labels")
+        return {} if labels is None else {int(k): v for k, v in labels.items()}
+    except (json.JSONDecodeError, ValueError, AttributeError) as e:
+        print(f"Warning: Could not read the labels in the sidecar {json_path}: {e}")
+        return {}
+
+
 def pqnii(
     image_path,
     overlay_path=None,
@@ -78,6 +97,8 @@ def pqnii(
         * **overlay_path** (`str | Path | None`, default `None`): Path to a secondary NIfTI volume overlaid on `image_path`.
         * **atlas_path** (`str | Path | None`, default `None`): Path to an atlas segmentation/label NIfTI volume.
         * **labels_path** (`str | Path | None`, default `None`): Path to a region labels file paired with `atlas_path` (e.g., `allen_regions.labels`).
+          Without it, the labels are read from `attr["labels"]` in the json sidecar of `atlas_path`, then from `<atlas name>.labels` next to it.
+          A `labels_path` that does not exist prints a warning and is ignored.
         * **width** (`int`, default `400`): Viewer width in pixels.
         * **height** (`int`, default `400`): Viewer height in pixels.
         * **colormap** (`str`, default `"red"`): Colormap name used for the overlay volume.
@@ -172,19 +193,24 @@ def pqnii(
                     f"• Shape: {atl_shape}<br>• Voxel Sizes: {atl_zooms.tolist()} mm"
                 )
 
-            # Parse labels
-            if labels_path is None:
+            # Labels: explicit labels_path > json sidecar > legacy <name>.labels file
+            if labels_path is not None:
+                if Path(labels_path).exists():
+                    atlas_labels = _parse_label_file(labels_path)
+                else:
+                    print(f"Warning: labels_path not found, it is ignored: {labels_path}")
+
+            if not atlas_labels:
+                atlas_labels = _labels_from_sidecar(atl_path)
+
+            if not atlas_labels:
                 if atl_path.name.endswith(".nii.gz"):
                     base_name = atl_path.name[:-7]
                 elif atl_path.name.endswith(".nii"):
                     base_name = atl_path.name[:-4]
                 else:
                     base_name = atl_path.stem
-                resolved_labels_path = atl_path.parent / f"{base_name}.labels"
-            else:
-                resolved_labels_path = Path(labels_path)
-
-            atlas_labels = _parse_label_file(resolved_labels_path)
+                atlas_labels = _parse_label_file(atl_path.parent / f"{base_name}.labels")
 
     except (ValueError, FileNotFoundError) as err:
         return HTML(f"""

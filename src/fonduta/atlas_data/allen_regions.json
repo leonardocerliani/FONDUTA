@@ -18,6 +18,2044 @@
       79.5,
       131.5,
       113.5
-    ]
+    ],
+    "labels": {
+      "1": {
+        "name": "background",
+        "acronym": "root"
+      },
+      "2": {
+        "name": "Medial accesory oculomotor nucleus",
+        "acronym": "MA3"
+      },
+      "3": {
+        "name": "Pontine reticular nucleus",
+        "acronym": "PRNr"
+      },
+      "4": {
+        "name": "Folium-tuber vermis (VII)",
+        "acronym": "FOTU"
+      },
+      "5": {
+        "name": "Flocculus",
+        "acronym": "FL"
+      },
+      "6": {
+        "name": "alveus",
+        "acronym": "alv"
+      },
+      "7": {
+        "name": "superior cerebelar peduncles",
+        "acronym": "scp"
+      },
+      "8": {
+        "name": "Caudoputamen, medial ventral lateral",
+        "acronym": "CPmvl"
+      },
+      "9": {
+        "name": "Basolateral amygdalar nucleus, posterior part",
+        "acronym": "BLAp"
+      },
+      "10": {
+        "name": "solitary tract",
+        "acronym": "ts"
+      },
+      "11": {
+        "name": "Basolateral amygdalar nucleus, ventral part",
+        "acronym": "BLAv"
+      },
+      "12": {
+        "name": "Prosubiculum",
+        "acronym": "ProS"
+      },
+      "13": {
+        "name": "Basolateral amygdalar nucleus, anterior part",
+        "acronym": "BLAa"
+      },
+      "14": {
+        "name": "Subparafascicular area",
+        "acronym": "SPA"
+      },
+      "15": {
+        "name": "trapezoid body",
+        "acronym": "tb"
+      },
+      "16": {
+        "name": "Piriform area",
+        "acronym": "PIR"
+      },
+      "17": {
+        "name": "Substantia nigra, compact part",
+        "acronym": "SNc"
+      },
+      "18": {
+        "name": "Lateral hypothalamic area",
+        "acronym": "LHA"
+      },
+      "19": {
+        "name": "Rostrolateral visual area",
+        "acronym": "VISrl"
+      },
+      "20": {
+        "name": "Pons",
+        "acronym": "P"
+      },
+      "21": {
+        "name": "Fastigial nucleus",
+        "acronym": "FN"
+      },
+      "22": {
+        "name": "Substantia nigra, reticular part",
+        "acronym": "SNr"
+      },
+      "23": {
+        "name": "external medullary lamina of the thalamus",
+        "acronym": "em"
+      },
+      "24": {
+        "name": "Anterior hypothalamic nucleus",
+        "acronym": "AHN"
+      },
+      "25": {
+        "name": "Primary motor area",
+        "acronym": "MOp"
+      },
+      "26": {
+        "name": "Nucleus of the posterior commissure",
+        "acronym": "NPC"
+      },
+      "27": {
+        "name": "Lateral vestibular nucleus",
+        "acronym": "LAV"
+      },
+      "28": {
+        "name": "Parasubthalamic nucleus",
+        "acronym": "PSTN"
+      },
+      "29": {
+        "name": "Lateral septal nucleus, caudal (caudodorsal) part",
+        "acronym": "LSc"
+      },
+      "30": {
+        "name": "Entorhinal area, lateral part",
+        "acronym": "ENTl"
+      },
+      "31": {
+        "name": "Lateral septal nucleus, ventral part",
+        "acronym": "LSv"
+      },
+      "32": {
+        "name": "Uvula (IX)",
+        "acronym": "UVU"
+      },
+      "33": {
+        "name": "Lateral septal nucleus, rostral (rostroventral) part",
+        "acronym": "LSr"
+      },
+      "34": {
+        "name": "Medial pretectal area",
+        "acronym": "MPT"
+      },
+      "35": {
+        "name": "Pontine central gray",
+        "acronym": "PCG"
+      },
+      "36": {
+        "name": "mammillary peduncle",
+        "acronym": "mp"
+      },
+      "37": {
+        "name": "Taenia tecta, dorsal part",
+        "acronym": "TTd"
+      },
+      "38": {
+        "name": "cerebellar commissure",
+        "acronym": "cbc"
+      },
+      "39": {
+        "name": "Pontine reticular nucleus, caudal part",
+        "acronym": "PRNc"
+      },
+      "40": {
+        "name": "corpus callosum, splenium",
+        "acronym": "ccs"
+      },
+      "41": {
+        "name": "Tegmental reticular nucleus",
+        "acronym": "TRN"
+      },
+      "42": {
+        "name": "Medial mammillary nucleus, lateral part",
+        "acronym": "Mml"
+      },
+      "43": {
+        "name": "Cortical amygdalar area, posterior part, lateral zone",
+        "acronym": "COApl"
+      },
+      "44": {
+        "name": "Cortical amygdalar area, posterior part, medial zone",
+        "acronym": "COApm"
+      },
+      "45": {
+        "name": "Simple lobule",
+        "acronym": "SIM"
+      },
+      "46": {
+        "name": "supraoptic commissures",
+        "acronym": "sup"
+      },
+      "47": {
+        "name": "Agranular insular area, posterior part",
+        "acronym": "ALp"
+      },
+      "48": {
+        "name": "optic chiasm",
+        "acronym": "och"
+      },
+      "49": {
+        "name": "Lobule II",
+        "acronym": "CENT2"
+      },
+      "50": {
+        "name": "Primary somatosensory area, lower limb",
+        "acronym": "SSp-ll"
+      },
+      "51": {
+        "name": "Superior colliculus, superficial layers, anterior lateral",
+        "acronym": "SCs(al)"
+      },
+      "52": {
+        "name": "Gigantocellular reticular nucleus",
+        "acronym": "GRN"
+      },
+      "53": {
+        "name": "Intergeniculate leaflet of the lateral geniculate complex",
+        "acronym": "IGL"
+      },
+      "54": {
+        "name": "Median eminence",
+        "acronym": "ME"
+      },
+      "55": {
+        "name": "Mediodorsal nucleus of thalamus",
+        "acronym": "MD"
+      },
+      "56": {
+        "name": "Magnocellular nucleus",
+        "acronym": "MA"
+      },
+      "57": {
+        "name": "Midbrain",
+        "acronym": "MB"
+      },
+      "58": {
+        "name": "Medial habenula",
+        "acronym": "MH"
+      },
+      "59": {
+        "name": "Medial terminal nucleus of the accessory optic tract",
+        "acronym": "MT"
+      },
+      "60": {
+        "name": "Gustatory areas",
+        "acronym": "GU"
+      },
+      "61": {
+        "name": "Medial vestibular nucleus",
+        "acronym": "MV"
+      },
+      "62": {
+        "name": "Medulla",
+        "acronym": "MY"
+      },
+      "63": {
+        "name": "Interstitial nucleus of Cajal",
+        "acronym": "INC"
+      },
+      "64": {
+        "name": "Fundus of striatum",
+        "acronym": "FS"
+      },
+      "65": {
+        "name": "Posterodorsal tegmental nucleus",
+        "acronym": "PDTg"
+      },
+      "66": {
+        "name": "Crus 1",
+        "acronym": "ANcr1"
+      },
+      "67": {
+        "name": "Fasciola cinerea",
+        "acronym": "FC"
+      },
+      "68": {
+        "name": "Fields of Forel",
+        "acronym": "FF"
+      },
+      "69": {
+        "name": "Nucleus of the optic tract",
+        "acronym": "NOT"
+      },
+      "70": {
+        "name": "Paramedian lobule",
+        "acronym": "PRM"
+      },
+      "71": {
+        "name": "inferior cerebellar peduncle",
+        "acronym": "icp"
+      },
+      "72": {
+        "name": "Bed nuclei of the stria terminalis",
+        "acronym": "BST"
+      },
+      "73": {
+        "name": "Cortical subplate",
+        "acronym": "CTXsp"
+      },
+      "74": {
+        "name": "Frontal pole, layer 6b",
+        "acronym": "FRP6b"
+      },
+      "75": {
+        "name": "Anteroventral periventricular nucleus",
+        "acronym": "AVPV"
+      },
+      "76": {
+        "name": "Spinal nucleus of the trigeminal, interpolar part",
+        "acronym": "SPVI"
+      },
+      "77": {
+        "name": "Spinal vestibular nucleus",
+        "acronym": "SPIV"
+      },
+      "78": {
+        "name": "corpus callosum, extreme capsule",
+        "acronym": "ee"
+      },
+      "79": {
+        "name": "Parvicellular motor 5 nucleus",
+        "acronym": "PC5"
+      },
+      "80": {
+        "name": "Subgeniculate nucleus",
+        "acronym": "SubG"
+      },
+      "81": {
+        "name": "Interpeduncular nucleus, lateral part",
+        "acronym": "IPL"
+      },
+      "82": {
+        "name": "Motor nucleus of trigeminal",
+        "acronym": "V"
+      },
+      "83": {
+        "name": "Olfactory areas",
+        "acronym": "OLF"
+      },
+      "84": {
+        "name": "Posterior pretectal nucleus",
+        "acronym": "PPT"
+      },
+      "85": {
+        "name": "Ventromedial preoptic nucleus",
+        "acronym": "VMPO"
+      },
+      "86": {
+        "name": "medial lemniscus",
+        "acronym": "ml"
+      },
+      "87": {
+        "name": "Magnocellular reticular nucleus",
+        "acronym": "MARN"
+      },
+      "88": {
+        "name": "facial nerve",
+        "acronym": "VIIn"
+      },
+      "89": {
+        "name": "Substantia innominata",
+        "acronym": "SI"
+      },
+      "90": {
+        "name": "Septohippocampal nucleus",
+        "acronym": "SH"
+      },
+      "91": {
+        "name": "Supraoptic nucleus",
+        "acronym": "SO"
+      },
+      "92": {
+        "name": "Dorsal part of the lateral geniculate complex, shell",
+        "acronym": "LGd-sh"
+      },
+      "93": {
+        "name": "Nucleus of the trapezoid body",
+        "acronym": "NTB"
+      },
+      "94": {
+        "name": "Supragenual nucleus",
+        "acronym": "SG"
+      },
+      "95": {
+        "name": "Septofimbrial nucleus",
+        "acronym": "SF"
+      },
+      "96": {
+        "name": "Subparafascicular nucleus, parvicellular part",
+        "acronym": "SPFp"
+      },
+      "97": {
+        "name": "Accessory olfactory bulb, granular layer",
+        "acronym": "AOBgr"
+      },
+      "98": {
+        "name": "anterior commissure, olfactory limb",
+        "acronym": "aco"
+      },
+      "99": {
+        "name": "Bed nucleus of the anterior commissure",
+        "acronym": "BAC"
+      },
+      "100": {
+        "name": "Accessory olfactory bulb, glomerular layer",
+        "acronym": "AOBgl"
+      },
+      "101": {
+        "name": "Lateral visual area",
+        "acronym": "VISl"
+      },
+      "102": {
+        "name": "Cortical amygdalar area, anterior part",
+        "acronym": "COAa"
+      },
+      "103": {
+        "name": "Lateral dorsal nucleus of thalamus",
+        "acronym": "LD"
+      },
+      "104": {
+        "name": "optic nerve",
+        "acronym": "IIn"
+      },
+      "105": {
+        "name": "Lateral amygdalar nucleus",
+        "acronym": "LA"
+      },
+      "106": {
+        "name": "Lateral mammillary nucleus",
+        "acronym": "LM"
+      },
+      "107": {
+        "name": "pyramidal decussation",
+        "acronym": "pyd"
+      },
+      "108": {
+        "name": "Lateral habenula",
+        "acronym": "LH"
+      },
+      "109": {
+        "name": "Anteromedial visual area",
+        "acronym": "VISam"
+      },
+      "110": {
+        "name": "Dentate gyrus, ventral",
+        "acronym": "DGv"
+      },
+      "111": {
+        "name": "Lateral terminal nucleus of the accessory optic tract",
+        "acronym": "LT"
+      },
+      "112": {
+        "name": "Lateral posterior nucleus of the thalamus",
+        "acronym": "LP"
+      },
+      "113": {
+        "name": "Ventral posteromedial nucleus of the thalamus",
+        "acronym": "VPM"
+      },
+      "114": {
+        "name": "Ventral posterolateral nucleus of the thalamus",
+        "acronym": "VPL"
+      },
+      "115": {
+        "name": "Peritrigeminal zone",
+        "acronym": "P5"
+      },
+      "116": {
+        "name": "Vestibulocerebellar nucleus",
+        "acronym": "VeCB"
+      },
+      "117": {
+        "name": "Nucleus y",
+        "acronym": "y"
+      },
+      "118": {
+        "name": "Intertrigeminal nucleus",
+        "acronym": "I5"
+      },
+      "119": {
+        "name": "Subthalamic nucleus",
+        "acronym": "STN"
+      },
+      "120": {
+        "name": "Midbrain reticular nucleus, retrorubral area",
+        "acronym": "RR"
+      },
+      "121": {
+        "name": "sensory root of the trigeminal nerve",
+        "acronym": "sV"
+      },
+      "122": {
+        "name": "corpus callosum, anterior forceps",
+        "acronym": "fa"
+      },
+      "123": {
+        "name": "fimbria",
+        "acronym": "fi"
+      },
+      "124": {
+        "name": "Locus ceruleus",
+        "acronym": "LC"
+      },
+      "125": {
+        "name": "CA3 subfield, ventral",
+        "acronym": "CA3v"
+      },
+      "126": {
+        "name": "CA2 subfield, ventral",
+        "acronym": "CA2v"
+      },
+      "127": {
+        "name": "CA1 subfield, ventral",
+        "acronym": "CA1v"
+      },
+      "128": {
+        "name": "optic radiation",
+        "acronym": "or"
+      },
+      "129": {
+        "name": "stria medullaris",
+        "acronym": "sm"
+      },
+      "130": {
+        "name": "Linear nucleus of the medulla",
+        "acronym": "LIN"
+      },
+      "131": {
+        "name": "Copula pyramidis",
+        "acronym": "COPY"
+      },
+      "132": {
+        "name": "Ventral auditory area",
+        "acronym": "AUDv"
+      },
+      "133": {
+        "name": "superior colliculus commissure",
+        "acronym": "csc"
+      },
+      "134": {
+        "name": "Lingula (I)",
+        "acronym": "LING"
+      },
+      "135": {
+        "name": "Nucleus of the lateral olfactory tract, molecular layer",
+        "acronym": "NLOT1"
+      },
+      "136": {
+        "name": "Nucleus of the lateral olfactory tract, pyramidal layer",
+        "acronym": "NLOT2"
+      },
+      "137": {
+        "name": "Reticular nucleus of the thalamus",
+        "acronym": "RT"
+      },
+      "138": {
+        "name": "Zona incerta",
+        "acronym": "ZI"
+      },
+      "139": {
+        "name": "Precommissural nucleus",
+        "acronym": "PRC"
+      },
+      "140": {
+        "name": "Interpeduncular nucleus, dorsal part",
+        "acronym": "IPD"
+      },
+      "141": {
+        "name": "Anterior olfactory nucleus",
+        "acronym": "AON"
+      },
+      "142": {
+        "name": "lateral lemniscus",
+        "acronym": "ll"
+      },
+      "143": {
+        "name": "Nucleus sagulum",
+        "acronym": "SAG"
+      },
+      "144": {
+        "name": "Nucleus of reuniens",
+        "acronym": "RE"
+      },
+      "145": {
+        "name": "Nucleus prepositus",
+        "acronym": "PRP"
+      },
+      "146": {
+        "name": "Rostral linear nucleus raphe",
+        "acronym": "RL"
+      },
+      "147": {
+        "name": "Nucleus raphe magnus",
+        "acronym": "RM"
+      },
+      "148": {
+        "name": "Red nucleus",
+        "acronym": "RN"
+      },
+      "149": {
+        "name": "Nucleus raphe obscurus",
+        "acronym": "RO"
+      },
+      "150": {
+        "name": "Rhomboid nucleus",
+        "acronym": "RH"
+      },
+      "151": {
+        "name": "Nucleus of the solitary tract",
+        "acronym": "NTS"
+      },
+      "152": {
+        "name": "corticospinal tract",
+        "acronym": "cst"
+      },
+      "153": {
+        "name": "Area prostriata",
+        "acronym": "APr"
+      },
+      "154": {
+        "name": "Lateral preoptic area",
+        "acronym": "LPO"
+      },
+      "155": {
+        "name": "Interpeduncular nucleus, rostrolateral",
+        "acronym": "IPRL"
+      },
+      "156": {
+        "name": "Midbrain reticular nucleus, posterior lateral",
+        "acronym": "MRNpl"
+      },
+      "157": {
+        "name": "dorsal acoustic stria",
+        "acronym": "das"
+      },
+      "158": {
+        "name": "Primary somatosensory area, unassigned",
+        "acronym": "SSp-un"
+      },
+      "159": {
+        "name": "Interpeduncular nucleus, caudal",
+        "acronym": "IPC"
+      },
+      "160": {
+        "name": "Superior vestibular nucleus",
+        "acronym": "SUV"
+      },
+      "161": {
+        "name": "Oculomotor nucleus",
+        "acronym": "III"
+      },
+      "162": {
+        "name": "Facial motor nucleus",
+        "acronym": "VII"
+      },
+      "163": {
+        "name": "Interpeduncular nucleus",
+        "acronym": "IPN"
+      },
+      "164": {
+        "name": "Interpeduncular nucleus, rostral",
+        "acronym": "IPR"
+      },
+      "165": {
+        "name": "Subfornical organ",
+        "acronym": "SFO"
+      },
+      "166": {
+        "name": "Anterior pretectal nucleus",
+        "acronym": "APN"
+      },
+      "167": {
+        "name": "Globus pallidus, external segment",
+        "acronym": "GPe"
+      },
+      "168": {
+        "name": "Superior colliculus, deep layers, anterior",
+        "acronym": "SCd(a)"
+      },
+      "169": {
+        "name": "corpus callosum, posterior forceps",
+        "acronym": "fp"
+      },
+      "170": {
+        "name": "external capsule",
+        "acronym": "ec"
+      },
+      "171": {
+        "name": "Hypothalamus",
+        "acronym": "HY"
+      },
+      "172": {
+        "name": "oculomotor nerve",
+        "acronym": "IIIn"
+      },
+      "173": {
+        "name": "Hippocampo-amygdalar transition area",
+        "acronym": "HATA"
+      },
+      "174": {
+        "name": "Paragigantocellular reticular nucleus, dorsal part",
+        "acronym": "PGRNd"
+      },
+      "175": {
+        "name": "Paragigantocellular reticular nucleus, lateral part",
+        "acronym": "PGRNl"
+      },
+      "176": {
+        "name": "vestibular nerve",
+        "acronym": "vVIIIn"
+      },
+      "177": {
+        "name": "dorsal spinocerebellar tract",
+        "acronym": "sctd"
+      },
+      "178": {
+        "name": "columns of the fornix",
+        "acronym": "fx"
+      },
+      "179": {
+        "name": "Abducens nucleus",
+        "acronym": "VI"
+      },
+      "180": {
+        "name": "ventral spinocerebellar tract",
+        "acronym": "sctv"
+      },
+      "181": {
+        "name": "Nucleus of the lateral lemniscus",
+        "acronym": "NLL"
+      },
+      "182": {
+        "name": "Anterior visual area",
+        "acronym": "VISa"
+      },
+      "183": {
+        "name": "Edinger-Westphal nucleus",
+        "acronym": "EW"
+      },
+      "184": {
+        "name": "Pedunculopontine nucleus",
+        "acronym": "PPN"
+      },
+      "185": {
+        "name": "Posterior auditory area",
+        "acronym": "AUDpo"
+      },
+      "186": {
+        "name": "Primary somatosensory area, upper limb",
+        "acronym": "SSp-ul"
+      },
+      "187": {
+        "name": "stria terminalis",
+        "acronym": "st"
+      },
+      "188": {
+        "name": "Periventricular hypothalamic nucleus, posterior part",
+        "acronym": "PVp"
+      },
+      "189": {
+        "name": "Intermediate reticular nucleus",
+        "acronym": "IRN"
+      },
+      "190": {
+        "name": "Primary somatosensory area, nose",
+        "acronym": "SSp-n"
+      },
+      "191": {
+        "name": "Nucleus of Darkschewitsch",
+        "acronym": "ND"
+      },
+      "192": {
+        "name": "Periventricular hypothalamic nucleus, anterior part",
+        "acronym": "PVa"
+      },
+      "193": {
+        "name": "olfactory nerve layer of main olfactory bulb",
+        "acronym": "onl"
+      },
+      "194": {
+        "name": "Inferior salivatory nucleus",
+        "acronym": "ISN"
+      },
+      "195": {
+        "name": "Periventricular hypothalamic nucleus, intermediate part",
+        "acronym": "PVi"
+      },
+      "196": {
+        "name": "Ethmoid nucleus of the thalamus",
+        "acronym": "Eth"
+      },
+      "197": {
+        "name": "Pyramus (VIII)",
+        "acronym": "PYR"
+      },
+      "198": {
+        "name": "Dorsal tegmental nucleus",
+        "acronym": "DTN"
+      },
+      "199": {
+        "name": "ventral hippocampal commissure",
+        "acronym": "vhc"
+      },
+      "200": {
+        "name": "Piriform-amygdalar area",
+        "acronym": "PAA"
+      },
+      "201": {
+        "name": "Paraventricular nucleus of the thalamus",
+        "acronym": "PVT"
+      },
+      "202": {
+        "name": "Restrosplenial area, lateral agranular part",
+        "acronym": "RSPagl"
+      },
+      "203": {
+        "name": "Ectorhinal area/Layer 6b",
+        "acronym": "ECT6b"
+      },
+      "204": {
+        "name": "subependymal zone",
+        "acronym": "SEZ"
+      },
+      "205": {
+        "name": "Hippocampal formation",
+        "acronym": "HPF"
+      },
+      "206": {
+        "name": "External cuneate nucleus",
+        "acronym": "ECU"
+      },
+      "207": {
+        "name": "Postsubiculum",
+        "acronym": "POST"
+      },
+      "208": {
+        "name": "Superior colliculus, intermediate layers, anterior lateral",
+        "acronym": "SCi(al)"
+      },
+      "209": {
+        "name": "Paraventricular hypothalamic nucleus",
+        "acronym": "PVH"
+      },
+      "210": {
+        "name": "Accessory supraoptic group",
+        "acronym": "ASO"
+      },
+      "211": {
+        "name": "Barrington's nucleus",
+        "acronym": "B"
+      },
+      "212": {
+        "name": "Intermediodorsal nucleus of the thalamus",
+        "acronym": "IMD"
+      },
+      "213": {
+        "name": "Central amygdalar nucleus, medial part",
+        "acronym": "CEAm"
+      },
+      "214": {
+        "name": "Central amygdalar nucleus, lateral part",
+        "acronym": "CEAl"
+      },
+      "215": {
+        "name": "Central amygdalar nucleus, capsular part",
+        "acronym": "CEAc"
+      },
+      "216": {
+        "name": "Superior olivary complex, medial part",
+        "acronym": "SOCm"
+      },
+      "217": {
+        "name": "Superior olivary complex, lateral part",
+        "acronym": "SOCl"
+      },
+      "218": {
+        "name": "Claustrum",
+        "acronym": "CLA"
+      },
+      "219": {
+        "name": "Taenia tecta, ventral part",
+        "acronym": "TTv"
+      },
+      "220": {
+        "name": "Medial mammillary nucleus, posterior part",
+        "acronym": "Mmp"
+      },
+      "221": {
+        "name": "Supplemental somatosensory area",
+        "acronym": "SSs"
+      },
+      "222": {
+        "name": "Xiphoid thalamic nucleus",
+        "acronym": "Xi"
+      },
+      "223": {
+        "name": "Koelliker-Fuse subnucleus",
+        "acronym": "KF"
+      },
+      "224": {
+        "name": "Ventromedial hypothalamic nucleus",
+        "acronym": "VMH"
+      },
+      "225": {
+        "name": "commissural branch of stria terminalis",
+        "acronym": "stc"
+      },
+      "226": {
+        "name": "doral tegmental decussation",
+        "acronym": "dtd"
+      },
+      "227": {
+        "name": "Medial mammillary nucleus, medial part",
+        "acronym": "Mmm"
+      },
+      "228": {
+        "name": "Ventral posterolateral nucleus of the thalamus, parvicellular part",
+        "acronym": "VPLpc"
+      },
+      "229": {
+        "name": "Dentate nucleus",
+        "acronym": "DN"
+      },
+      "230": {
+        "name": "Ventral tegmental area",
+        "acronym": "VTA"
+      },
+      "231": {
+        "name": "Anterior amygdalar area",
+        "acronym": "AAA"
+      },
+      "232": {
+        "name": "agranular insular area, dorsal part",
+        "acronym": "Ald"
+      },
+      "233": {
+        "name": "Ventral premammillary nucleus",
+        "acronym": "PMv"
+      },
+      "234": {
+        "name": "Dorsal terminal nucleus of the accessory optic tract",
+        "acronym": "DT"
+      },
+      "235": {
+        "name": "Dorsal nucleus raphe",
+        "acronym": "DR"
+      },
+      "236": {
+        "name": "Dorsal peduncular area",
+        "acronym": "DP"
+      },
+      "237": {
+        "name": "brachium of the inferior colliculus",
+        "acronym": "bic"
+      },
+      "238": {
+        "name": "Medial septal nucleus",
+        "acronym": "MS"
+      },
+      "239": {
+        "name": "Temporal association areas",
+        "acronym": "TEa"
+      },
+      "240": {
+        "name": "Superior olivary complex, periolivary region",
+        "acronym": "POR"
+      },
+      "241": {
+        "name": "Nucleus raphe pallidus",
+        "acronym": "RPA"
+      },
+      "242": {
+        "name": "Postrhinal area, layer 6b",
+        "acronym": "VISpor6b"
+      },
+      "243": {
+        "name": "Posterior limiting nucleus of the thalamus",
+        "acronym": "POL"
+      },
+      "244": {
+        "name": "Nucleus raphe pontis",
+        "acronym": "RPO"
+      },
+      "245": {
+        "name": "Paratrochlear nucleus",
+        "acronym": "Pa4"
+      },
+      "246": {
+        "name": "Posterior triangular thalamic nucleus",
+        "acronym": "PoT"
+      },
+      "247": {
+        "name": "Perifornical nucleus",
+        "acronym": "PeF"
+      },
+      "248": {
+        "name": "Ventral cochlear nucleus",
+        "acronym": "VCO"
+      },
+      "249": {
+        "name": "Arcuate hypothalamic nucleus",
+        "acronym": "ARH"
+      },
+      "250": {
+        "name": "Nucleus x",
+        "acronym": "x"
+      },
+      "251": {
+        "name": "Sublaterodorsal nucleus",
+        "acronym": "SLD"
+      },
+      "252": {
+        "name": "Ventral tegmental nucleus",
+        "acronym": "VTN"
+      },
+      "253": {
+        "name": "Ventral part of the lateral geniculate complex",
+        "acronym": "LGv"
+      },
+      "254": {
+        "name": "Subceruleus nucleus",
+        "acronym": "SLC"
+      },
+      "255": {
+        "name": "Entorhinal area, medial part",
+        "acronym": "ENTm"
+      },
+      "256": {
+        "name": "Anterolateral visual area",
+        "acronym": "VISal"
+      },
+      "257": {
+        "name": "Medial geniculate complex, dorsal part",
+        "acronym": "MGd"
+      },
+      "258": {
+        "name": "Retrosplenial area, dorsal part",
+        "acronym": "RSPd"
+      },
+      "259": {
+        "name": "Parasubiculum",
+        "acronym": "PAR"
+      },
+      "260": {
+        "name": "Parasolitary nucleus",
+        "acronym": "PAS"
+      },
+      "261": {
+        "name": "Crus 2",
+        "acronym": "ANcr2"
+      },
+      "262": {
+        "name": "Retrosplenial area, ventral part",
+        "acronym": "RSPv"
+      },
+      "263": {
+        "name": "Pallidum",
+        "acronym": "PAL"
+      },
+      "264": {
+        "name": "Dorsal cochlear nucleus",
+        "acronym": "DCO"
+      },
+      "265": {
+        "name": "Accessory trigeminal nucleus",
+        "acronym": "Acs5"
+      },
+      "266": {
+        "name": "brachium of the superior colliculus",
+        "acronym": "bsc"
+      },
+      "267": {
+        "name": "Perirhinal area",
+        "acronym": "PERI"
+      },
+      "268": {
+        "name": "Interanteromedial nucleus of the thalamus",
+        "acronym": "IAM"
+      },
+      "269": {
+        "name": "Primary visual area, posterior lateral",
+        "acronym": "VISp(pl)"
+      },
+      "270": {
+        "name": "dorsal fornix",
+        "acronym": "df"
+      },
+      "271": {
+        "name": "Paraventricular hypothalamic nucleus, descending division",
+        "acronym": "PVHd"
+      },
+      "272": {
+        "name": "Medial mammillary nucleus, dorsal part",
+        "acronym": "Mmd"
+      },
+      "273": {
+        "name": "Primary somatosensory area, mouth",
+        "acronym": "SSp-m"
+      },
+      "274": {
+        "name": "Globus pallidus, internal segment",
+        "acronym": "GPi"
+      },
+      "275": {
+        "name": "Ventral anterior-lateral complex of the thalamus",
+        "acronym": "VAL"
+      },
+      "276": {
+        "name": "Dorsomedial nucleus of the hypothalamus",
+        "acronym": "DMH"
+      },
+      "277": {
+        "name": "Orbital area",
+        "acronym": "ORB"
+      },
+      "278": {
+        "name": "Dorsal premammillary nucleus",
+        "acronym": "PMd"
+      },
+      "279": {
+        "name": "arbor vitae",
+        "acronym": "arb"
+      },
+      "280": {
+        "name": "Dorsal motor nucleus of the vagus nerve",
+        "acronym": "DMX"
+      },
+      "281": {
+        "name": "Perireunensis nucleus",
+        "acronym": "PR"
+      },
+      "282": {
+        "name": "Parastrial nucleus",
+        "acronym": "PS"
+      },
+      "283": {
+        "name": "Peripeduncular nucleus",
+        "acronym": "PP"
+      },
+      "284": {
+        "name": "Parataenial nucleus",
+        "acronym": "PT"
+      },
+      "285": {
+        "name": "habenular commissure",
+        "acronym": "hbc"
+      },
+      "286": {
+        "name": "Parabrachial nucleus",
+        "acronym": "PB"
+      },
+      "287": {
+        "name": "Lobule III",
+        "acronym": "CENT3"
+      },
+      "288": {
+        "name": "Posterior amygdalar nucleus",
+        "acronym": "PA"
+      },
+      "289": {
+        "name": "Parafascicular nucleus",
+        "acronym": "PF"
+      },
+      "290": {
+        "name": "Pontine gray",
+        "acronym": "PG"
+      },
+      "291": {
+        "name": "Posterodorsal preoptic nucleus",
+        "acronym": "PD"
+      },
+      "292": {
+        "name": "Laterodorsal tegmental nucleus",
+        "acronym": "LDT"
+      },
+      "293": {
+        "name": "Medial mammillary nucleus, median part",
+        "acronym": "Mmme"
+      },
+      "294": {
+        "name": "Posterior hypothalamic nucleus",
+        "acronym": "PH"
+      },
+      "295": {
+        "name": "Agranular insular area, ventral part",
+        "acronym": "Alv"
+      },
+      "296": {
+        "name": "Paranigral nucleus",
+        "acronym": "PN"
+      },
+      "297": {
+        "name": "Posterior complex of the thalamus",
+        "acronym": "PO"
+      },
+      "298": {
+        "name": "dorsal limb",
+        "acronym": "lotd"
+      },
+      "299": {
+        "name": "Medial geniculate complex, medial part",
+        "acronym": "MGm"
+      },
+      "300": {
+        "name": "Presubiculum",
+        "acronym": "PRE"
+      },
+      "301": {
+        "name": "Paratrigeminal nucleus",
+        "acronym": "Pa5"
+      },
+      "302": {
+        "name": "Postrhinal area",
+        "acronym": "VISpor"
+      },
+      "303": {
+        "name": "ventral tegmental decussation",
+        "acronym": "vtd"
+      },
+      "304": {
+        "name": "central canal, spinal cord/medulla",
+        "acronym": "c"
+      },
+      "305": {
+        "name": "uncinate fascicle",
+        "acronym": "uf"
+      },
+      "306": {
+        "name": "Medial geniculate complex, ventral part",
+        "acronym": "MGv"
+      },
+      "307": {
+        "name": "Ventrolateral preoptic nucleus",
+        "acronym": "VLPO"
+      },
+      "308": {
+        "name": "Anterior cingulate area, ventral part",
+        "acronym": "ACAv"
+      },
+      "309": {
+        "name": "Endopiriform nucleus, ventral part",
+        "acronym": "EPv"
+      },
+      "310": {
+        "name": "Hypoglossal nucleus",
+        "acronym": "XII"
+      },
+      "311": {
+        "name": "Main olfactory bulb",
+        "acronym": "MOB"
+      },
+      "312": {
+        "name": "Principal sensory nucleus of the trigeminal",
+        "acronym": "PSV"
+      },
+      "313": {
+        "name": "Posteromedial visual area",
+        "acronym": "VISpm"
+      },
+      "314": {
+        "name": "Preparasubthalamic nucleus",
+        "acronym": "PST"
+      },
+      "315": {
+        "name": "genu of the facial nerve",
+        "acronym": "gVIIn"
+      },
+      "316": {
+        "name": "Anterior cingulate area, dorsal part",
+        "acronym": "ACAd"
+      },
+      "317": {
+        "name": "Prelimbic area",
+        "acronym": "PL"
+      },
+      "318": {
+        "name": "lateral recess",
+        "acronym": "V4r"
+      },
+      "319": {
+        "name": "Supramammillary nucleus",
+        "acronym": "SUM"
+      },
+      "320": {
+        "name": "Dorsal auditory area",
+        "acronym": "AUDd"
+      },
+      "321": {
+        "name": "cuneate fascicle",
+        "acronym": "cuf"
+      },
+      "322": {
+        "name": "Laterointermediate visual area",
+        "acronym": "VISli"
+      },
+      "323": {
+        "name": "Tuberomammillary nucleus, ventral part",
+        "acronym": "TMv"
+      },
+      "324": {
+        "name": "Subparaventricular zone",
+        "acronym": "SBPV"
+      },
+      "325": {
+        "name": "pyramid",
+        "acronym": "py"
+      },
+      "326": {
+        "name": "posterior commissure",
+        "acronym": "pc"
+      },
+      "327": {
+        "name": "Tuberomammillary nucleus, dorsal part",
+        "acronym": "TMd"
+      },
+      "328": {
+        "name": "principal mammillary tract",
+        "acronym": "pm"
+      },
+      "329": {
+        "name": "Central medial nucleus of the thalamus",
+        "acronym": "CM"
+      },
+      "330": {
+        "name": "Cerebellum",
+        "acronym": "CB"
+      },
+      "331": {
+        "name": "Diagonal band nucleus",
+        "acronym": "NDB"
+      },
+      "332": {
+        "name": "supra-callosal cerebral white matter",
+        "acronym": "scwm"
+      },
+      "333": {
+        "name": "Superior central nucleus raphe",
+        "acronym": "CS"
+      },
+      "334": {
+        "name": "medial corticohypothalamic tract",
+        "acronym": "mct"
+      },
+      "335": {
+        "name": "Endopiriform nucleus, dorsal part",
+        "acronym": "EPd"
+      },
+      "336": {
+        "name": "Cuneate nucleus",
+        "acronym": "CU"
+      },
+      "337": {
+        "name": "middle cerebellar peduncle",
+        "acronym": "mcp"
+      },
+      "338": {
+        "name": "Dorsal part of the lateral geniculate complex, core",
+        "acronym": "LGd-co"
+      },
+      "339": {
+        "name": "medial longitudinal fascicle",
+        "acronym": "mlf"
+      },
+      "340": {
+        "name": "Central linear nucleus raphe",
+        "acronym": "CLI"
+      },
+      "341": {
+        "name": "Spinal nucleus of the trigeminal, caudal part",
+        "acronym": "SPVC"
+      },
+      "342": {
+        "name": "Nucleus ambiguus, ventral division",
+        "acronym": "AMBv"
+      },
+      "343": {
+        "name": "Spinal nucleus of the trigeminal, oral part",
+        "acronym": "SPVO"
+      },
+      "344": {
+        "name": "Retrochiasmatic area",
+        "acronym": "RCH"
+      },
+      "345": {
+        "name": "Nucleus ambiguus, dorsal division",
+        "acronym": "AMBd"
+      },
+      "346": {
+        "name": "Retroparafascicular nucleus",
+        "acronym": "RPF"
+      },
+      "347": {
+        "name": "Ectorhinal area",
+        "acronym": "ECT"
+      },
+      "348": {
+        "name": "Accessory olfactory bulb, mitral layer",
+        "acronym": "AOBmi"
+      },
+      "349": {
+        "name": "cingulum bundle",
+        "acronym": "cing"
+      },
+      "350": {
+        "name": "dorsal hippocampal commissure",
+        "acronym": "dhc"
+      },
+      "351": {
+        "name": "third ventricle",
+        "acronym": "V3"
+      },
+      "352": {
+        "name": "fourth ventricle",
+        "acronym": "V4"
+      },
+      "353": {
+        "name": "Orbital area, medial part, layer 6b",
+        "acronym": "ORBm6b"
+      },
+      "354": {
+        "name": "Parapyramidal nucleus",
+        "acronym": "PPY"
+      },
+      "355": {
+        "name": "amygdalar capsule",
+        "acronym": "amc"
+      },
+      "356": {
+        "name": "Frontal pole, layer 5",
+        "acronym": "FRP5"
+      },
+      "357": {
+        "name": "Frontal pole, layer 1",
+        "acronym": "FRP1"
+      },
+      "358": {
+        "name": "Interposed nucleus",
+        "acronym": "IP"
+      },
+      "359": {
+        "name": "Visceral area",
+        "acronym": "VISC"
+      },
+      "360": {
+        "name": "lateral ventricle",
+        "acronym": "VL"
+      },
+      "361": {
+        "name": "Ventral medial nucleus of the thalamus",
+        "acronym": "VM"
+      },
+      "362": {
+        "name": "Frontal pole, layer 2/3",
+        "acronym": "FRP2/3"
+      },
+      "363": {
+        "name": "Trochlear nucleus",
+        "acronym": "IV"
+      },
+      "364": {
+        "name": "Inferior olivary complex",
+        "acronym": "IO"
+      },
+      "365": {
+        "name": "Intercalated amygdalar nucleus",
+        "acronym": "IA"
+      },
+      "366": {
+        "name": "vomeronasal nerve",
+        "acronym": "von"
+      },
+      "367": {
+        "name": "Induseum griseum",
+        "acronym": "IG"
+      },
+      "368": {
+        "name": "Interfascicular nucleus raphe",
+        "acronym": "IF"
+      },
+      "369": {
+        "name": "mammillotegmental tract",
+        "acronym": "mtg"
+      },
+      "370": {
+        "name": "Interanterodorsal nucleus of the thalamus",
+        "acronym": "IAD"
+      },
+      "371": {
+        "name": "Periventricular hypothalamic nucleus, preoptic part",
+        "acronym": "PVpo"
+      },
+      "372": {
+        "name": "Median preoptic nucleus",
+        "acronym": "MEPO"
+      },
+      "373": {
+        "name": "genu of corpus callosum",
+        "acronym": "ccg"
+      },
+      "374": {
+        "name": "medial forebrain bundle",
+        "acronym": "mfb"
+      },
+      "375": {
+        "name": "Tuberal nucleus",
+        "acronym": "TU"
+      },
+      "376": {
+        "name": "Bed nucleus of the accessory olfactory tract",
+        "acronym": "BA"
+      },
+      "377": {
+        "name": "Parvicellular reticular nucleus",
+        "acronym": "PARN"
+      },
+      "378": {
+        "name": "Medullary reticular nucleus, ventral part",
+        "acronym": "MDRNv"
+      },
+      "379": {
+        "name": "Medullary reticular nucleus, dorsal part",
+        "acronym": "MDRNd"
+      },
+      "380": {
+        "name": "Posterior intralaminar thalamic nucleus",
+        "acronym": "PIL"
+      },
+      "381": {
+        "name": "corpus callosum, body",
+        "acronym": "ccb"
+      },
+      "382": {
+        "name": "Accessory facial motor nucleus",
+        "acronym": "ACVII"
+      },
+      "383": {
+        "name": "choroid plexus",
+        "acronym": "chpl"
+      },
+      "384": {
+        "name": "spinal tract of the trigeminal nerve",
+        "acronym": "sptV"
+      },
+      "385": {
+        "name": "optic tract",
+        "acronym": "opt"
+      },
+      "386": {
+        "name": "Submedial nucleus of the thalamus",
+        "acronym": "SMT"
+      },
+      "387": {
+        "name": "Primary somatosensory area, trunk",
+        "acronym": "SSp-tr"
+      },
+      "388": {
+        "name": "Nodulus (X)",
+        "acronym": "NOD"
+      },
+      "389": {
+        "name": "motor root of the trigeminal nerve",
+        "acronym": "moV"
+      },
+      "390": {
+        "name": "Nucleus of the lateral olfactory tract, layer 3",
+        "acronym": "NLOT3"
+      },
+      "391": {
+        "name": "Vascular organ of the lamina terminalis",
+        "acronym": "OV"
+      },
+      "392": {
+        "name": "Olfactory tubercle",
+        "acronym": "OT"
+      },
+      "393": {
+        "name": "Olivary pretectal nucleus",
+        "acronym": "OP"
+      },
+      "394": {
+        "name": "Anteromedial nucleus, dorsal part",
+        "acronym": "AMd"
+      },
+      "395": {
+        "name": "Declive (VI)",
+        "acronym": "DEC"
+      },
+      "396": {
+        "name": "Suprachiasmatic nucleus",
+        "acronym": "SCH"
+      },
+      "397": {
+        "name": "Frontal pole, layer 6a",
+        "acronym": "FRP6a"
+      },
+      "398": {
+        "name": "trochlear nerve",
+        "acronym": "IVn"
+      },
+      "399": {
+        "name": "Supraoculomotor periaqueductal gray",
+        "acronym": "Su3"
+      },
+      "400": {
+        "name": "superior cerebellar peduncle decussation",
+        "acronym": "dscp"
+      },
+      "401": {
+        "name": "Subparafascicular nucleus, magnocellular part",
+        "acronym": "SPFm"
+      },
+      "402": {
+        "name": "Triangular nucleus of septum",
+        "acronym": "TRS"
+      },
+      "403": {
+        "name": "rubrospinal tract",
+        "acronym": "rust"
+      },
+      "404": {
+        "name": "Infralimbic area",
+        "acronym": "ILA"
+      },
+      "405": {
+        "name": "Medial preoptic nucleus",
+        "acronym": "MPN"
+      },
+      "406": {
+        "name": "Medial preoptic area",
+        "acronym": "MPO"
+      },
+      "407": {
+        "name": "Anteroventral preoptic nucleus",
+        "acronym": "AVP"
+      },
+      "408": {
+        "name": "Intermediate geniculate nucleus",
+        "acronym": "IntG"
+      },
+      "409": {
+        "name": "anterior commissure, temporal limb",
+        "acronym": "act"
+      },
+      "410": {
+        "name": "Nucleus accumbens",
+        "acronym": "ACB"
+      },
+      "411": {
+        "name": "Subiculum",
+        "acronym": "SUB"
+      },
+      "412": {
+        "name": "Supratrigeminal nucleus",
+        "acronym": "SUT"
+      },
+      "413": {
+        "name": "Secondary motor area",
+        "acronym": "MOs"
+      },
+      "414": {
+        "name": "nigrostriatal tract",
+        "acronym": "nst"
+      },
+      "415": {
+        "name": "Gracile nucleus",
+        "acronym": "GR"
+      },
+      "416": {
+        "name": "Nucleus incertus",
+        "acronym": "NI"
+      },
+      "417": {
+        "name": "Nucleus of the brachium of the inferior colliculus",
+        "acronym": "NB"
+      },
+      "418": {
+        "name": "Nucleus of Roller",
+        "acronym": "NR"
+      },
+      "419": {
+        "name": "Primary somatosensory area, barrel field",
+        "acronym": "SSp-bf"
+      },
+      "420": {
+        "name": "Anterodorsal preoptic nucleus",
+        "acronym": "ADP"
+      },
+      "421": {
+        "name": "fiber tracts",
+        "acronym": "fiber tracts"
+      },
+      "422": {
+        "name": "fasciculus retroflexus",
+        "acronym": "fr"
+      },
+      "423": {
+        "name": "Cuneiform nucleus",
+        "acronym": "CUN"
+      },
+      "424": {
+        "name": "inferior colliculus commissure",
+        "acronym": "cic"
+      },
+      "425": {
+        "name": "Medial amygdalar nucleus",
+        "acronym": "MEA"
+      },
+      "426": {
+        "name": "Striatum",
+        "acronym": "STR"
+      },
+      "427": {
+        "name": "mammillothalamic tract",
+        "acronym": "mtt"
+      },
+      "428": {
+        "name": "Inferior colliculus, central nucleus",
+        "acronym": "ICc"
+      },
+      "429": {
+        "name": "Midbrain trigeminal nucleus",
+        "acronym": "MEV"
+      },
+      "430": {
+        "name": "Basomedial amygdalar nucleus, anterior part",
+        "acronym": "BMAa"
+      },
+      "431": {
+        "name": "internal capsule",
+        "acronym": "int"
+      },
+      "432": {
+        "name": "Paraflocculus",
+        "acronym": "PFL"
+      },
+      "433": {
+        "name": "crossed tectospinal pathway",
+        "acronym": "tspc"
+      },
+      "434": {
+        "name": "auditory radiation",
+        "acronym": "ar"
+      },
+      "435": {
+        "name": "Basomedial amygdalar nucleus, posterior part",
+        "acronym": "BMAp"
+      },
+      "436": {
+        "name": "direct tectospinal pathway",
+        "acronym": "tspd"
+      },
+      "437": {
+        "name": "Central lateral nucleus of the thalamus",
+        "acronym": "CL"
+      },
+      "438": {
+        "name": "Postpiriform transition area",
+        "acronym": "TR"
+      },
+      "439": {
+        "name": "Lateral reticular nucleus, magnocellular part",
+        "acronym": "LRNm"
+      },
+      "440": {
+        "name": "Lateral reticular nucleus, parvicellular part",
+        "acronym": "LRNp"
+      },
+      "441": {
+        "name": "Thalamus",
+        "acronym": "TH"
+      },
+      "442": {
+        "name": "Suprageniculate nucleus",
+        "acronym": "SGN"
+      },
+      "443": {
+        "name": "Anteromedial nucleus, ventral part",
+        "acronym": "AMv"
+      },
+      "444": {
+        "name": "Periaqueductal gray, medial ventral",
+        "acronym": "PAGmv"
+      },
+      "445": {
+        "name": "Anterodorsal nucleus",
+        "acronym": "AD"
+      },
+      "446": {
+        "name": "Lobules IV-V",
+        "acronym": "CUL4"
+      },
+      "447": {
+        "name": "Posterolateral visual area, layer 6b",
+        "acronym": "VISpl6b"
+      },
+      "448": {
+        "name": "Infracerebellar nucleus",
+        "acronym": "ICB"
+      },
+      "449": {
+        "name": "Paracentral nucleus",
+        "acronym": "PCN"
+      },
+      "450": {
+        "name": "Subcommissural organ",
+        "acronym": "SCO"
+      },
+      "451": {
+        "name": "cerebral aqueduct",
+        "acronym": "AQ"
+      },
+      "452": {
+        "name": "Area postrema",
+        "acronym": "AP"
+      },
+      "453": {
+        "name": "Primary auditory area",
+        "acronym": "AUDp"
+      },
+      "454": {
+        "name": "Anterior tegmental nucleus",
+        "acronym": "AT"
+      },
+      "455": {
+        "name": "Anteroventral nucleus of thalamus",
+        "acronym": "AV"
+      },
+      "456": {
+        "name": "Parabigeminal nucleus",
+        "acronym": "PBG"
+      },
+      "457": {
+        "name": "Ventral posteromedial nucleus of the thalamus, parvicellular part",
+        "acronym": "VPMpc"
+      },
+      "458": {
+        "name": "lateral olfactory tract, body",
+        "acronym": "lot"
+      },
+      "459": {
+        "name": "cerebal peduncle",
+        "acronym": "cpd"
+      },
+      "460": {
+        "name": "Posterolateral visual area",
+        "acronym": "VISpl"
+      },
+      "461": {
+        "name": "Inferior colliculus, external nucleus",
+        "acronym": "ICe"
+      },
+      "462": {
+        "name": "Inferior colliculus, dorsal nucleus",
+        "acronym": "ICd"
+      },
+      "463": {
+        "name": "Dorsal part of the lateral geniculate complex, ipsilateral zone",
+        "acronym": "LGd-ip"
+      },
+      "464": {
+        "name": "Superior colliculus, superficial layers, posterior lateral",
+        "acronym": "SCs(pl)"
+      },
+      "465": {
+        "name": "Superior colliculus, intermediate layers, posterior lateral",
+        "acronym": "SCi(pl)"
+      },
+      "466": {
+        "name": "Superior colliculus, deep layers, posterior",
+        "acronym": "SCd(p)"
+      },
+      "467": {
+        "name": "Superior colliculus, superficial layers, posterior medial",
+        "acronym": "SCs(pm)"
+      },
+      "468": {
+        "name": "Superior colliculus, superficial layers, anterior medial",
+        "acronym": "SCs(am)"
+      },
+      "469": {
+        "name": "Superior colliculus, intermediate layers, posterior medial",
+        "acronym": "SCi(pl)"
+      },
+      "470": {
+        "name": "Superior colliculus, intermediate layers, anterior medial",
+        "acronym": "SCi(am)"
+      },
+      "471": {
+        "name": "Midbrain reticular nucleus, posterior medial",
+        "acronym": "MRNpm"
+      },
+      "472": {
+        "name": "Midbrain reticular nucleus, anterior lateral",
+        "acronym": "MRNal"
+      },
+      "473": {
+        "name": "Midbrain reticular nucleus, anterior medial",
+        "acronym": "MRNam"
+      },
+      "474": {
+        "name": "Periaqueductal gray, anterior part",
+        "acronym": "PAGa"
+      },
+      "475": {
+        "name": "Periaqueductal gray, posterior ventral ",
+        "acronym": "PAGpv"
+      },
+      "476": {
+        "name": "Periaqueductal gray, medial dorsal",
+        "acronym": "PAGmd"
+      },
+      "477": {
+        "name": "Periaqueductal gray, medial lateral",
+        "acronym": "PAGml"
+      },
+      "478": {
+        "name": "Periaqueductal gray, posterior lateral",
+        "acronym": "PAGpl"
+      },
+      "479": {
+        "name": "Periaqueductal gray, posterior dorsal",
+        "acronym": "PAGpd"
+      },
+      "480": {
+        "name": "Primary visual area, posterior medial",
+        "acronym": "VISp(pm)"
+      },
+      "481": {
+        "name": "Primary visual area, anteior lateral",
+        "acronym": "VISp(al)"
+      },
+      "482": {
+        "name": "Primary visual area, anterior medial",
+        "acronym": "VISp(am)"
+      },
+      "483": {
+        "name": "Caudoputamen, medial ventral medial",
+        "acronym": "CPmvm"
+      },
+      "484": {
+        "name": "Caudoputamen, anterior ventral medial",
+        "acronym": "CPavm"
+      },
+      "485": {
+        "name": "Caudoputamen, anterior ventral lateral",
+        "acronym": "cpavl"
+      },
+      "486": {
+        "name": "Caudoputamen, caudal ventral",
+        "acronym": "CPcv"
+      },
+      "487": {
+        "name": "Caudoputamen, medial ventral central",
+        "acronym": "CPmvc"
+      },
+      "488": {
+        "name": "Caudoputamen, anterior medial medial",
+        "acronym": "CPamm"
+      },
+      "489": {
+        "name": "Caudoputamen, medial medial medial",
+        "acronym": "CPmmm"
+      },
+      "490": {
+        "name": "Caudoputamen, anterior medial lateral",
+        "acronym": "CPaml"
+      },
+      "491": {
+        "name": "Caudoputamen, medial medial central",
+        "acronym": "CPmmc"
+      },
+      "492": {
+        "name": "Caudoputamen, caudal medial lateral",
+        "acronym": "CPcml"
+      },
+      "493": {
+        "name": "Caudoputamen, medial medial lateral",
+        "acronym": "CPmml"
+      },
+      "494": {
+        "name": "Caudoputamen, caudal medial medial",
+        "acronym": "CPcmm"
+      },
+      "495": {
+        "name": "Caudoputamen, anterior dorsal medial",
+        "acronym": "CPadm"
+      },
+      "496": {
+        "name": "Caudoputamen, medial dorsal medial",
+        "acronym": "CPmdm"
+      },
+      "497": {
+        "name": "Caudoputamen, anterior dorsal lateral",
+        "acronym": "CPadl"
+      },
+      "498": {
+        "name": "Caudoputamen, medial dorsal central",
+        "acronym": "CPmdc"
+      },
+      "499": {
+        "name": "Caudoputamen, caudal dorsal medial",
+        "acronym": "CPcdm"
+      },
+      "500": {
+        "name": "Caudoputamen, medial dorsal lateral",
+        "acronym": "CPmdl"
+      },
+      "501": {
+        "name": "Caudoputamen, caudal dorsal lateral",
+        "acronym": "CPcdl"
+      },
+      "502": {
+        "name": "CA1 subfield, dorsal part",
+        "acronym": "CA1d"
+      },
+      "503": {
+        "name": "CA3 subfield, dorsal part",
+        "acronym": "CA3d"
+      },
+      "504": {
+        "name": "Dentate gyrus, dorsal part",
+        "acronym": "DGd"
+      },
+      "505": {
+        "name": "Dentate gyrus, intermediate",
+        "acronym": "DGi"
+      },
+      "506": {
+        "name": "CA3 subfield, intermediate",
+        "acronym": "CA3i"
+      },
+      "507": {
+        "name": "CA1 subfield, intermediate",
+        "acronym": "CA1i"
+      },
+      "508": {
+        "name": "CA2 subfield, intermediate",
+        "acronym": "CA2i"
+      },
+      "509": {
+        "name": "CA2 subfield, dorsal part",
+        "acronym": "CA2d"
+      }
+    }
   }
 }

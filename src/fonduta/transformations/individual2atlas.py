@@ -114,6 +114,7 @@ def individual2atlas(
     out_dir=None,
     save=True,
     interpolation=None,
+    verbose=False,
 ):
     """
     Warp subject-space data (the anatomic volume or the functional slice) into
@@ -160,6 +161,8 @@ def individual2atlas(
     - `interpolation` : `"nearest"` or `"linear"`, optional.
       Resampling from the anatomic to the atlas voxel size.
       Default: `"nearest"` in `"slice"` mode, `"linear"` in `"volume"` mode.
+    - `verbose` : `bool`, default `False`.
+      Print the progress and the geometry checks.
 
     **Returns**
 
@@ -198,6 +201,8 @@ def individual2atlas(
     res["image_path"], res["mask_path"]   # e.g. for pqnii
     ```
     """
+    log = print if verbose else (lambda *args, **kwargs: None)
+
     if mode not in ("slice", "volume"):
         raise ValueError("mode must be 'slice' or 'volume'.")
     if interpolation is None:
@@ -211,7 +216,7 @@ def individual2atlas(
     anatomic = Path(anatomic)
     out_dir = anatomic.parent if out_dir is None else Path(out_dir)
 
-    print("[individual2atlas] loading transformation, anatomic and template ...")
+    log("[individual2atlas] loading transformation, anatomic and template ...")
     M, atlas_size, _ = load_transf(transf)
     anat = load_anatomic_nii(anatomic)
     atl = load_atlas_nii(template, expected_size=atlas_size)
@@ -230,8 +235,8 @@ def individual2atlas(
             raise ValueError("A one-plane anatomic can only be used with mode='slice'.")
         file_plane = int(attr["plane_index_1based"])
         anat_shape = tuple(int(n) for n in attr["parent_shape"])
-        print(f"  one-plane input: plane {file_plane} of the full grid {anat_shape}")
-    print(f"  anatomic {anat_shape} {anat['direction']}  ->  "
+        log(f"  one-plane input: plane {file_plane} of the full grid {anat_shape}")
+    log(f"  anatomic {anat_shape} {anat['direction']}  ->  "
           f"atlas {atl['data'].shape} {atl['direction']}")
 
     plane = None
@@ -261,16 +266,16 @@ def individual2atlas(
                   else "plane of the slice file" if file_plane is not None
                   else "funcSlice(3) in the anatomic sidecar")
         step_mm = float(np.linalg.norm(anat["img"].affine[:3, 2]))
-        print("  " + "=" * 60)
-        print(f"  SLICE MODE: plane {plane} of {anat_shape[2]} "
+        log("  " + "=" * 60)
+        log(f"  SLICE MODE: plane {plane} of {anat_shape[2]} "
               f"(1-based; index {plane - 1} in Python)")
-        print(f"  chosen from: {source}")
-        print(f"  position   : {(plane - 1) * step_mm:.3f} mm from the first plane "
+        log(f"  chosen from: {source}")
+        log(f"  position   : {(plane - 1) * step_mm:.3f} mm from the first plane "
               f"along the third axis")
-        print(f"  interpolation: {interpolation}")
-        print("  " + "=" * 60)
+        log(f"  interpolation: {interpolation}")
+        log("  " + "=" * 60)
 
-    print("[individual2atlas] resampling and warping ...")
+    log("[individual2atlas] resampling and warping ...")
     result = _to_atlas(volume, anat, atl, M, order)
 
     if mode == "slice":
@@ -279,8 +284,8 @@ def individual2atlas(
         ones[:, :, plane - 1] = 1.0
         mask = (_to_atlas(ones, anat, atl, M, order) > 0.5).astype(np.uint8)
         ext = _extent(mask.astype(bool))
-        print(f"  covered atlas voxels: {int(mask.sum())}")
-        print(f"  extent per atlas axis (0-based, inclusive): {ext}")
+        log(f"  covered atlas voxels: {int(mask.sum())}")
+        log(f"  extent per atlas axis (0-based, inclusive): {ext}")
 
     # --- Save, with the affine of the template ---
     atlas_affine = atl["img"].affine
@@ -305,8 +310,8 @@ def individual2atlas(
                 "dtype": str(data.dtype),
                 "origin": "Inherited from the atlas template nii.gz",
             }}
-            print("  saved   :", path)
-            print("  sidecar :", write_sidecar(path, sidecar))
+            log("  saved   :", path)
+            log("  sidecar :", write_sidecar(path, sidecar))
             return img
         img = nib.Nifti1Image(data, atlas_affine)
         img.set_sform(atlas_affine, code=1)
@@ -319,10 +324,10 @@ def individual2atlas(
     if mask is not None:
         mask_path = out_path.with_name(f"{prefix}_mask.nii.gz")
         mask_img = make(mask, mask_path, "mask")
-    if save:
+    if save and verbose:
         print_check(img, atlas_affine)
 
-    print("[individual2atlas] done.")
+    log("[individual2atlas] done.")
     return {
         "image": img,
         "mask": mask_img,
