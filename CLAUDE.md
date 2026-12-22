@@ -36,7 +36,10 @@ Python package `fonduta` (import `fonduta`) for functional ultrasound imaging (f
 - Never put the contents of large files (`.mat`, `.nii.gz`) into the conversation, and don't open them with the file-reading tool.
 - Inspect them with Python in the venv instead: nibabel for NIfTI, `mat-io` (`import matio`), `scipy` or `h5py` for `.mat` (`matio` as preferred reader). Print only headers, shapes, dtypes, affines and summary statistics, never the data arrays.
 - Do not read anything under `.venv_fonduta/`.
-- `src/fonduta/fUSI_data_location_STORM.tsv` holds absolute lab-server data paths (e.g. `/data06/...`) that won't resolve on other machines. Don't modify it without my permission, and read only its first 10 lines unless I ask for more.
+- `src/fonduta/fUSI_data_location_STORM.csv` holds absolute lab-server data paths (e.g. `/data06/...`) that won't resolve on other machines. Don't modify it without my permission, and read only its first 10 lines unless I ask for more.
 
 ## Conventions
 - Don't edit generated files: `src/fonduta.egg-info/`, `__pycache__/`.
+
+## Session history
+- `history/` holds one summary per working session (`YYYY-MM-DD_HHMM_topic.md`). At the start of a session, read only the most recent file, and older ones only if I ask.

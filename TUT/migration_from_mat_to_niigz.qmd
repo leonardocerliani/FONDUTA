@@ -118,19 +118,3 @@ print(f"Note that the slice {funcSlice} in matlab should be indexed as {funcSlic
 
 
 
-# Loading data and checking data presence/consistency with the tsv
-
-This is a mess: in some cases the PDI and prepPDI are in the `Functional` subdir and in other they are in the main dir...
-
-```{python}
-from fonduta.fUSI_data_load import load_fusi_data, check_fusi_data
-
-data_report = check_fusi_data()
-data_report[(data_report == "NO").any(axis=1)]
-
-
-
-data_contagion = load_fusi_data(project="fUSIEmotionalContagion")
-data_contagion
-
-```

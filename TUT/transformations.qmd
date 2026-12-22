@@ -1,0 +1,68 @@
+---
+title: "Transformations to and from Allen atlas"
+format:
+  html:
+    theme: cerulean
+    toc: true
+    toc-depth: 3
+    code-fold: show
+    embed-resources: true
+jupyter: python3
+execute:
+  # Written without running anything. Set `eval: true` to run the notebook.
+  eval: true
+  warning: false
+---
+
+# Motivation
+Transforming the functional data into the template space (and _vice versa_) is one of the most important (and delicate, and difficult) type of intervention we do on our data. It allows e.g. displaying a statistical map onto the atlas, and use atlas ROI references to extract mean signal time course.
+
+In our case, transformations are _particularly_ complex, since we first acquire a multi-slice fUSI dataset (`anatomic`) and from there, after (manually) estimating the transformation into allen atlas space, we choose one specific slice and we acquire all the functional scan (2D+time) on that anatomic slice. In order to transform from that slice to the atlas we need at all time the information of which slice was chosen (`funcSlice(3)` in the original `anatomic.mat`)
+
+# Setup
+```{python}
+#| code-fold: true
+%load_ext autoreload
+%autoreload 2
+from pathlib import Path
+
+import nibabel as nib
+import numpy as np
+
+# fonduta is installed in .venv_fonduta in editable mode (`uv pip install -e .`)
+import fonduta
+from fonduta.pqnii import pqnii               # quick interactive viewer
+
+root_dir = Path("/data00/leonardo/github/FONDUTA")
+```
+
+# Transformations
+In the following:
+- full volume = volume with more than one slice (e.g. 158x90x19)
+- slice volume = volume with only one slice (e.g. 158x90x1)
+- the transformation file is not mentioned, because it's always the same `Transformation.mat` in the same directory of the `anatomic.nii.gz`
+
+## 1. anatomic full volume to atlas full volume
+- input: `anatomic.nii.gz` : full anatomic volume in individual space
+- reference: `atlas["histology_path"]` : full atlas volume in atlas space
+- output: `vol_anatomic_2_atlas.nii.gz` : full anatomic volume in atlas space
+
+## 2. anatomic full volume + funcslice(3) from json sidecar to atlas full volume
+- input: `anatomic.nii.gz` :full anatomic volume in individual space and its json sidecar with the indication of funcSlice(3)
+- reference: `atlas["histology_path"]`: full atlas volume in atlas space
+- output: `slice_anatomic_2_atlas.nii.gz` : anatomic slice corresponding to the funcslice(3) from the json sidecar as a full volume in atlas space
+
+## 3. anatomic slice volume to atlas full volume
+- input: `slice_anatomic.nii.gz` : slice volume with the anatomic funcslice(3) in native space
+- reference: `atlas["histology_path"]`: full atlas volume
+- output: `slice_anatomic_2_atlas.nii.gz` : anatomic slice corresponding to the funcslice(3) from the json sidecar as a full volume in atlas space
+
+## 4. atlas full volume to anatomic full volume
+- input: `atlas["histology_path"]` (or `atlas["structures_path"]` or `atlas["vascular_path"]`) : full atlas 3D volume in atlas space
+- reference : `anatomic.nii.gz` : full anatomic volume in individual space
+- output: `vol_atlas_2_anatomic.nii.gz` : full atlas volume in anatomic space
+
+## 5. atlas full volume to anatomic full slice (most important case)
+- input: `atlas["histology_path"]` (or `atlas["structures_path"]` or `atlas["vascular_path"]`) : full atlas 3D volume in atlas space
+- reference : `anatomic.nii.gz` : full anatomic volume in individual space
+- output: `slice_atlas_2_anatomic.nii.gz` : slice atlas volume in anatomic space

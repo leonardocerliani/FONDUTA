@@ -46,6 +46,7 @@ def atlas2individual(
       Atlas nii.gz file(s), e.g. `allen_regions.nii.gz`.
     - `anatomic` : `str` or `Path`.
       `anatomic.nii.gz`. Its json sidecar must be in the same folder.
+      The full anatomic, not a one-plane `slice_anatomic.nii.gz`.
     - `transf` : `str` or `Path`.
       `Transformation.mat` (the registration atlas <-> anatomic).
     - `mode` : `"slice"` (default) or `"volume"`.
@@ -64,8 +65,10 @@ def atlas2individual(
 
     **Returns**
 
-    `dict` mapping the field name (e.g. `"Regions"`) to a
-    `nibabel.Nifti1Image`.
+    `dict` mapping the field name (e.g. `"Regions"`) to a `dict` with:
+
+    - `"image"` : `nibabel.Nifti1Image`.
+    - `"path"` : `Path` of the saved nii.gz, `None` if `save=False`.
 
     **Output files**
 
@@ -91,7 +94,8 @@ def atlas2individual(
         transf=transf_path,
         mode="slice",
     )
-    imgs["Regions"]   # one slice, integer labels
+    imgs["Regions"]["image"]   # one slice, integer labels
+    imgs["Regions"]["path"]    # e.g. for pqnii
     ```
     """
     if mode not in ("slice", "volume"):
@@ -206,7 +210,7 @@ def atlas2individual(
             img = nib.Nifti1Image(result, affine)
             img.set_sform(affine, code=1)
             img.set_qform(affine, code=1)
-        results[field] = img
+        results[field] = {"image": img, "path": out_path if save else None}
 
     print("\n[atlas2individual] done.")
     return results

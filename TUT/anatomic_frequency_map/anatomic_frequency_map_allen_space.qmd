@@ -1,0 +1,109 @@
+---
+title: "Anatomic frequency maps across sessions"
+subtitle: "Build a frequency map of the selected slices to assess the overlap in allen space"
+format:
+  html:
+    theme: cerulean
+    toc: true
+    toc-depth: 3
+    code-fold: show
+    embed-resources: true
+jupyter: python3
+execute:
+  # Written without running anything. Set `eval: true` to run the notebook.
+  eval: true
+  warning: false
+---
+
+# Motivation
+Every fusi acquisition is limited to one brain slice. In every session, we try to acquire the same slice with the interesting allen brain regions. However it is hardly possible to exactly acquire a brain slice which, once transformed into the allen template space, will perfectly overlap across sessions.
+
+Here we create a "frequency map" across all slices in allen space, to assess the degree to which we managed to acquire the same slice across sessions.
+
+The steps are pretty straightforward:
+0. [preliminary step] Make sure that all the `anatomic.mat` have been converted to `anatomic.nii.gz` in the same location
+1. use `load_fusi_data` to load all the path to anatomic for `fUSIMethodsPaper`
+2. transform the selected slice - from the json sidecar - into allen space, making sure to have the *whole volume*!
+3. load them all with `nibabel`, take the mask and make a frequency map
+4. calculate the median (and min/max) coverage for each region in the allen atlas and display it as boxplots in decreasing order of coverage
+
+
+# Setup
+This is a minimal import section you will need to use fonduta.
+```{python}
+#| code-fold: true
+%load_ext autoreload
+%autoreload 2
+
+from pathlib import Path
+
+import nibabel as nib
+import numpy as np
+
+# fonduta is installed in .venv_fonduta in editable mode (`uv pip install -e .`)
+import fonduta
+from fonduta.pqnii import pqnii               # quick interactive viewer
+
+root_dir = Path("/data00/leonardo/github/FONDUTA")
+```
+
+# Load anatomic locations
+
+```{python}
+from fonduta.fUSI_data_load import load_fusi_data
+
+data_methodspaper = load_fusi_data(project="fUSIMethodsPaper");
+
+for anat_path in data_methodspaper["anatomical_path"]:
+  print(anat_path)
+
+data_methodspaper["anatomical_path"][0]
+```
+
+# Transform one full anatomic
+
+```{python}
+from fonduta.mat_2_nifti import anatomic_mat_2_nifti
+from fonduta.transformations import load_atlas, individual2atlas
+
+atlas = load_atlas()
+
+# convert the anatomic.amt to anatomic.nii.gz
+anat_path = Path(data_methodspaper["anatomical_path"][0])
+
+if not Path(anat_path / "anatomic.nii.gz").exists():
+    anatomic_mat_2_nifti(Path(anat_path / "anatomic.mat"))
+
+res = individual2atlas(
+  anatomic = anat_path / "anatomic.nii.gz",
+  template=atlas["histology_path"],
+  transf=anat_path / "Transformation.mat",
+  mode="slice"
+)
+
+pqnii(
+  image_path = atlas["vasculature_path"],
+  overlay_path = res["image_path"],
+  atlas_path = atlas["structures_path"] 
+)
+
+
+```
+
+# Transform only the functional slice from anatomic
+This information, originally in `anatomic.funcSlice(3)` from the `anatomic.mat` file, is now taken from the json sidecar of the `anatomic.nii.gz` file
+
+```{python}
+from fonduta.transformations import atlas2individual
+
+imgs = atlas2individual(
+    atlas=atlas["structures_path"],
+    anatomic=anat_path,
+    transf=anat_path.with_name("Transformation.mat"),
+    mode="slice",
+    out_dir=out_dir,          # otherwise it writes into the data server folder
+)
+regions_path = imgs["Regions"]["path"]
+
+pqnii(image_path=slice_anatomic_path, overlay_path=regions_path)
+```

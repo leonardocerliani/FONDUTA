@@ -116,7 +116,7 @@ imgs = atlas2individual(
     transf=transf_path,
     mode="slice",                  # "volume" gives the whole (158, 90, 19) grid
 )
-regions_slice = imgs["Regions"]
+regions_slice = imgs["Regions"]["image"]      # imgs["Regions"]["path"] is the saved file
 print(regions_slice.shape)         # expected: (158, 90, 1)
 ```
 

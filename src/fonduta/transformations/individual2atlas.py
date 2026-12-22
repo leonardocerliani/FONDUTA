@@ -15,7 +15,7 @@ import nibabel as nib
 import numpy as np
 
 from .fusi_transform import (
-    load_transf, load_anatomic_nii, load_atlas_nii,
+    load_attr, load_transf, load_anatomic_nii, load_atlas_nii,
     permute_scan, interpolate3d, warp_volume,
 )
 from ..shared.nifti_geometry import print_check, save_nifti, write_sidecar
@@ -133,7 +133,11 @@ def individual2atlas(
     **Parameters**
 
     - `anatomic` : `str` or `Path`.
-      `anatomic.nii.gz`. Its json sidecar must be in the same folder.
+      `anatomic.nii.gz`, or a one-plane `slice_anatomic.nii.gz` made by
+      `extract_funcslice`. Its json sidecar must be in the same folder.
+      A slice file only works with `mode="slice"`: the plane and the shape of
+      the full grid are read from its sidecar (`plane_index_1based`,
+      `parent_shape`), and the result equals the one from the full anatomic.
     - `template` : `str` or `Path`.
       Any atlas nii.gz (e.g. `allen_histology.nii.gz`). It gives
       the output grid, affine, direction and voxel size.
@@ -159,11 +163,14 @@ def individual2atlas(
 
     **Returns**
 
-    `dict` with two keys, both with the atlas shape `(160, 264, 228)`:
+    `dict` with four keys. The images have the atlas shape `(160, 264, 228)`:
 
     - `"image"` : `nibabel.Nifti1Image` (`float32`).
     - `"mask"` : `nibabel.Nifti1Image` (`uint8`) with the atlas voxels covered
       by the slice. `None` in `"volume"` mode.
+    - `"image_path"` : `Path` of the saved image, `None` if `save=False`.
+    - `"mask_path"` : `Path` of the saved mask, `None` if `save=False` or in
+      `"volume"` mode.
 
     **Output files**
 
@@ -188,6 +195,7 @@ def individual2atlas(
     )
     res["image"]   # slice as a slab in atlas space
     res["mask"]    # atlas voxels covered by the slice
+    res["image_path"], res["mask_path"]   # e.g. for pqnii
     ```
     """
     if mode not in ("slice", "volume"):
@@ -208,6 +216,21 @@ def individual2atlas(
     anat = load_anatomic_nii(anatomic)
     atl = load_atlas_nii(template, expected_size=atlas_size)
     anat_shape = anat["data"].shape
+    file_plane = None
+    if anat_shape[2] == 1:
+        # One-plane input made by extract_funcslice: the registration refers to
+        # the full grid, so rebuild its shape and the plane from the sidecar.
+        attr = load_attr(anatomic)
+        if "plane_index_1based" not in attr or "parent_shape" not in attr:
+            raise ValueError(
+                f"{anatomic} has a single plane but its sidecar has no "
+                "plane_index_1based / parent_shape: make it again with "
+                "extract_funcslice.")
+        if mode == "volume":
+            raise ValueError("A one-plane anatomic can only be used with mode='slice'.")
+        file_plane = int(attr["plane_index_1based"])
+        anat_shape = tuple(int(n) for n in attr["parent_shape"])
+        print(f"  one-plane input: plane {file_plane} of the full grid {anat_shape}")
     print(f"  anatomic {anat_shape} {anat['direction']}  ->  "
           f"atlas {atl['data'].shape} {atl['direction']}")
 
@@ -216,18 +239,26 @@ def individual2atlas(
     if mode == "volume":
         volume = anat["data"].astype(np.float64)
     else:
-        plane = anat["func_plane"] if slice_index is None else int(slice_index)
+        default_plane = file_plane if file_plane is not None else anat["func_plane"]
+        plane = default_plane if slice_index is None else int(slice_index)
         if plane is None:
             raise ValueError("funcSlice is missing in the sidecar: pass slice_index=.")
         if not 1 <= plane <= anat_shape[2]:
             raise ValueError(f"slice_index={plane} outside 1..{anat_shape[2]}.")
-        plane_data = (anat["data"][:, :, plane - 1].astype(np.float64)
-                      if slice_data is None
-                      else _load_slice_data(slice_data, anat_shape))
+        if file_plane is not None and plane != file_plane:
+            raise ValueError(f"slice_index={plane} differs from the plane of the "
+                             f"slice file ({file_plane}).")
+        if slice_data is not None:
+            plane_data = _load_slice_data(slice_data, anat_shape)
+        elif file_plane is not None:
+            plane_data = anat["data"][:, :, 0].astype(np.float64)
+        else:
+            plane_data = anat["data"][:, :, plane - 1].astype(np.float64)
         # Embed the plane in a zero volume (as individual2atlas.m)
         volume = np.zeros(anat_shape, dtype=np.float64)
         volume[:, :, plane - 1] = plane_data
         source = ("slice_index argument" if slice_index is not None
+                  else "plane of the slice file" if file_plane is not None
                   else "funcSlice(3) in the anatomic sidecar")
         step_mm = float(np.linalg.norm(anat["img"].affine[:3, 2]))
         print("  " + "=" * 60)
@@ -284,10 +315,17 @@ def individual2atlas(
 
     img = make(result, out_path, "image")
     mask_img = None
+    mask_path = None
     if mask is not None:
-        mask_img = make(mask, out_path.with_name(f"{prefix}_mask.nii.gz"), "mask")
+        mask_path = out_path.with_name(f"{prefix}_mask.nii.gz")
+        mask_img = make(mask, mask_path, "mask")
     if save:
         print_check(img, atlas_affine)
 
     print("[individual2atlas] done.")
-    return {"image": img, "mask": mask_img}
+    return {
+        "image": img,
+        "mask": mask_img,
+        "image_path": out_path if save else None,
+        "mask_path": mask_path if save else None,
+    }

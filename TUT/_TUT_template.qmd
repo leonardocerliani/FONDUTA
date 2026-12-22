@@ -18,6 +18,9 @@ execute:
 
 # Setup
 ```{python}
+#| code-fold: true
+%load_ext autoreload
+%autoreload 2
 from pathlib import Path
 
 import nibabel as nib

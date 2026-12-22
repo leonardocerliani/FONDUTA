@@ -256,11 +256,13 @@ imgs = atlas2individual(
     transf=anatomic_dir / "Transformation.mat",
     mode="slice",
 )
-regions = imgs["Regions"]       # nibabel image, shape (158, 90, 1)
+regions = imgs["Regions"]["image"]   # nibabel image, shape (158, 90, 1)
+regions_path = imgs["Regions"]["path"]  # saved nii.gz (None if save=False)
 ```
 
 - `atlas` can be a list: `[regions_path, histology_path, vascular_path]`. The result
-  is a dict keyed by field name (`"Regions"`, `"Histology"`, ...).
+  is a dict keyed by field name (`"Regions"`, `"Histology"`, ...), each a dict
+  with `"image"` and `"path"`.
 - **Interpolation:** `"nearest"` by default. It keeps `Regions` as integer ids (a
   linear interpolation would invent labels that do not exist) and is what the MATLAB
   code does. With `"linear"` a warning is printed for integer inputs.
@@ -292,6 +294,7 @@ res = individual2atlas(
 )
 res["image"]    # slice in atlas space, shape (160, 264, 228), float32
 res["mask"]     # atlas voxels covered by the slice, same shape, uint8
+res["image_path"], res["mask_path"]   # saved files (None if save=False)
 ```
 
 - In `mode="slice"` the plane is **embedded in a zero volume** at `funcSlice(3)` and
